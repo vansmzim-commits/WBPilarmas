@@ -24,6 +24,7 @@ Nomor WhatsApp admin tiap divisi ada di `assets/app.js` (objek `WA`).
 - HD Star: https://daftarsiswahd.pilarmas.online/
 - Les renang: https://daftarlesrenang.pilarmas.online/
 - Global Hospitality: https://daftarsiswaghs.pilarmas.online/
+- Booking rombongan sekolah, komunitas & ulang tahun: https://n8n.pilarmas.online/webhook/form/booking (tambah `?jenis=sekolah`, `?jenis=komunitas`, atau `?jenis=ultah`). Alamat diatur di konstanta `BOOKING` di `_sumber/build.py`.
 
 ## Pembayaran online (DOKU)
 
