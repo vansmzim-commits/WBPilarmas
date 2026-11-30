@@ -40,7 +40,7 @@ LOGO = '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48"
 
 DIVS = [
  ("Edu Wisata Kolam Renang", "edu-wisata.html", "#1E9DB0", "Kolam renang keluarga, les renang, dan tempat acara.", [
-   ("Tiket & langganan", "edu-wisata.html#tiket"), ("Les renang", "edu-wisata.html#les"), ("Paket ulang tahun", "ulang-tahun.html"),
+   ("Tiket & langganan", "edu-wisata.html#tiket"), ("Fasilitas", "fasilitas.html"), ("Les renang", "edu-wisata.html#les"), ("Paket ulang tahun", "ulang-tahun.html"),
    ("Arisan & keluarga", "edu-wisata.html#arisan"), ("Komunitas & perusahaan", "edu-wisata.html#komunitas"),
    ("Sekolah & edukasi", "edu-wisata.html#sekolah"), ("Program musiman", "edu-wisata.html#musiman")]),
  ("HD Star Course", "hd-star.html", "#B68A4A", "Les bahasa Inggris untuk anak dan remaja.", [
@@ -112,7 +112,7 @@ def topbar(active):
     wk, wn, wm = PAGE_WA.get(active, ("kolam", "Pilarmas", "Halo admin Pilarmas, saya mau tanya."))
     wlabel = "Chat admin" if wk == "kolam" else f"Chat admin {wn}"
     cols = "".join(f'''<div class="col" style="--i:{i}"><h3><a href="{href}"><span class="dot" style="background:{c}"></span>{E(n)}</a></h3><p>{E(d)}</p><ul>{"".join(f'<li><a href="{h}">{E(t)}</a></li>' for t, h in progs)}</ul></div>''' for i, (n, href, c, d, progs) in enumerate(DIVS))
-    drawer_items = "".join(f'''<details style="--i:{i+1}"><summary>{E(n)}{I["plus"]}</summary><ul><li><a href="{href}">Semua program {E(n.split(" ")[0] if n.startswith("Edu") else n)}</a></li>{"".join(f'<li><a href="{h}">{E(t)}</a></li>' for t, h in progs)}</ul></details>''' for i, (n, href, c, d, progs) in enumerate(DIVS))
+    drawer_items = "".join(f'''<details style="--i:{i+2}"><summary>{E(n)}{I["plus"]}</summary><ul><li><a href="{href}">Semua program {E(n.split(" ")[0] if n.startswith("Edu") else n)}</a></li>{"".join(f'<li><a href="{h}">{E(t)}</a></li>' for t, h in progs)}</ul></details>''' for i, (n, href, c, d, progs) in enumerate(DIVS))
     def nl(label, href):
         cur = ' aria-current="page"' if active == href else ""
         return f'<a href="{href}"{cur}>{E(label)}</a>'
@@ -122,6 +122,7 @@ def topbar(active):
     <nav class="nav" aria-label="Menu utama">
       {nl("Beranda", "index.html")}
       <button id="progBtn" aria-expanded="false" aria-controls="mega">Program {I["chev"]}</button>
+      {nl("Fasilitas", "fasilitas.html")}
       {nl("Ulang tahun", "ulang-tahun.html")}
       {nl("Les renang", "edu-wisata.html#les")}
       <a href="#kontak">Kontak</a>
@@ -134,8 +135,9 @@ def topbar(active):
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="row"><a class="logo drawer-logo" href="index.html" aria-label="Pilarmas, ke beranda"><img src="assets/logo-pilarmas-sm.png" alt="" width="130" height="67"></a><button class="close" id="drawerClose" aria-label="Tutup menu">{I["close"]}</button></div>
   <a class="item" href="index.html" style="--i:0">Beranda</a>
+  <a class="item" href="fasilitas.html" style="--i:1">Fasilitas</a>
   {drawer_items}
-  <a class="item" href="ulang-tahun.html" style="--i:6">Paket ulang tahun</a>
+  <a class="item" href="ulang-tahun.html" style="--i:7">Paket ulang tahun</a>
   <a class="btn brass" data-wa="{wk}" data-msg="{E(wm)}" href="#kontak">{I["wa"]}{E(wlabel if wk != "kolam" else "Chat admin Pilarmas")}</a>
 </div>'''
 
@@ -147,7 +149,7 @@ def foot():
   <div class="wrap">
     <div><h2>Tanya langsung ke admin</h2><p>Pilih kebutuhan Anda. Tombol membuka WhatsApp admin divisi yang tepat.</p></div>
     <div class="wa-grid">{"".join(f'<a data-wa="{k}" href="#kontak">{I["wa"]}{E(t)}</a>' for k, t in btns)}</div>
-    <nav aria-label="Semua halaman"><a href="index.html">Beranda</a>{"".join(f'<a href="{h}">{E(n)}</a>' for n, h, *_ in DIVS)}<a href="ulang-tahun.html">Paket ulang tahun</a></nav>
+    <nav aria-label="Semua halaman"><a href="index.html">Beranda</a><a href="fasilitas.html">Fasilitas</a>{"".join(f'<a href="{h}">{E(n)}</a>' for n, h, *_ in DIVS)}<a href="ulang-tahun.html">Paket ulang tahun</a></nav>
     <small>Kolam Renang Pilar Mas, Baros, Kota Sukabumi, Jawa Barat 43161. Senin–Kamis 09.00–17.00, Sabtu–Minggu 08.00–17.00, Jumat libur. <a href="https://www.google.com/maps/search/?api=1&query=Kolam+Renang+Pilar+Mas&query_place_id=ChIJv0X-8mlHaC4R28F2sM2gNaU" style="color:#FFE29A">Buka di Google Maps</a>. Harga paket di situs ini masih draf dan dapat berubah.</small>
   </div>
 </footer>
@@ -355,6 +357,7 @@ b += f'''<section class="band" id="suasana" style="background:var(--water-3)"><d
     <figure><img src="assets/foto-manasik.webp" alt="Acara manasik rombongan sekolah" loading="lazy"><figcaption>Manasik sekolah</figcaption></figure>
     <figure><img src="assets/foto-edu-trip.webp" alt="Kunjungan TK ke kebun anggur" loading="lazy"><figcaption>Edu Trip ke kebun anggur</figcaption></figure>
   </div>
+  <div class="cta" style="margin-top:20px"><a class="btn brass" href="fasilitas.html">Lihat semua fasilitas</a></div>
 </div></section>'''
 b += f'''<section class="band pals-band" id="teman"><div class="wrap">
   <div class="sec-head"><h2>Kenalan dengan teman-teman Pilarmas</h2><p class="lead">Mereka yang menyambut Anda di kolam. Ketuk salah satu untuk menyapa.</p></div>
@@ -388,6 +391,7 @@ b += f'''<section class="band" id="fasilitas"><div class="wrap"><div class="sec-
 <figure><img src="assets/foto-edu-trip.webp" alt="Kebun anggur edukasi" loading="lazy"><figcaption>Kebun anggur edukasi</figcaption></figure>
 </div>
 <ul class="facts" style="margin-top:18px"><li>Raja Coffee Pilar Mas</li><li>GOR badminton</li><li>Area manasik</li><li>Parkir mobil dan motor</li></ul>
+<div class="cta" style="margin-top:20px"><a class="btn brass" href="fasilitas.html">Lihat semua fasilitas</a></div>
 </div></section>'''
 ladder = '<div class="ladder" aria-label="Jenjang les renang">' + "".join(f"<div><b>{i}</b><strong>{E(t)}</strong><small>{E(s)}</small></div>" for i, (t, s) in enumerate([("Si Kecil", "3–5 tahun, kenalan dengan air"), ("Pemula", "Berani masuk air, mengapung"), ("Dasar", "Gaya bebas dan gaya dada"), ("Mahir", "Empat gaya, napas teratur"), ("Prestasi", "Teknik dan persiapan lomba")], 1)) + "</div>"
 b += f'''<section class="band" id="les" style="background:var(--water-3)"><div class="wrap"><div class="sec-head">{char("kuya", "sec-char")}<h2>Les renang untuk semua usia</h2><p class="lead">Anak naik level setelah lulus tes, biasanya setiap 2 sampai 3 bulan, dan mendapat sertifikat.</p></div>{ladder}<div class="cards">'''
@@ -450,6 +454,40 @@ b += faq("Tanya jawab", [
 ])
 b += foot()
 write("edu-wisata.html", b)
+
+# ======================= FASILITAS =======================
+b = head("Fasilitas Pilarmas", "Fasilitas Edu Wisata Kolam Renang Pilarmas Sukabumi: kolam dewasa dan anak, saung dan gazebo, GOR badminton, kebun anggur edukasi, kafe, dan parkir.", extra=KONEKTOR) + topbar("fasilitas.html")
+b += pagehero("Edu Wisata / Fasilitas", "Fasilitas di Pilarmas", "Kolam renang, saung untuk keluarga dan rombongan, GOR badminton, sampai kebun anggur edukasi. Semuanya di satu kawasan di Baros, Sukabumi.", f'<a class="btn brass" data-wa="kolam" data-msg="Halo admin Pilarmas, saya mau tanya fasilitas di Pilarmas." href="#kontak">{I["wa"]}Tanya admin kolam</a><a class="btn ghost" href="#lokasi">Lihat lokasi</a>', mascot="logo-pilarmas.webp")
+b += subnav([("Kolam renang", "kolam"), ("Saung & gazebo", "saung"), ("Olahraga & edukasi", "olahraga"), ("Lainnya", "lainnya"), ("Lokasi & jam", "lokasi")])
+b += section("kolam", "Kolam renang", "Kolam dewasa dan kolam anak, dijaga lifeguard selama jam buka.", [
+  card("Kolam utama", "Kolam untuk dewasa dan anak yang sudah bisa berenang, dengan meja teduh dan gazebo di pinggir kolam.", "Tiket Rp 20.000", img="kolam-utama", alt="Kolam utama Pilarmas dengan gazebo biru", go="Lihat tiket", href="edu-wisata.html#tiket", big=True),
+  card("Kolam anak", "Kolam dangkal dengan perosotan dan air mancur, tempat anak bermain dan belajar renang.", img="kolam-perosotan", alt="Kolam anak Pilarmas dengan perosotan", go="Lihat les renang", href="edu-wisata.html#les"),
+  card("Lifeguard dan pelatih", "Lifeguard berjaga selama kolam buka. Pelatih renang tersedia untuk les anak, dewasa, dan kelas khusus wanita.", go="Tanya admin kolam", wa="kolam", msg="Halo admin Pilarmas, saya mau tanya soal lifeguard dan pelatih renang."),
+])
+b += section("saung", "Saung, gazebo & area acara", "Tempat duduk teduh untuk keluarga, arisan, ulang tahun, dan rombongan.", [
+  card("Saung di taman pinus", "Deretan saung di bawah pohon pinus, cocok untuk keluarga yang menunggu anak berenang.", img="taman-pinus", alt="Deretan saung Pilarmas di bawah pohon pinus", go="Booking rombongan", href=BOOK_KOMUNITAS, big=True),
+  card("Saung bambu", "Saung lantai kayu dengan mural, untuk arisan, pengajian kecil, dan acara keluarga.", img="saung-bambu-2", alt="Saung Bambu Pilarmas dengan lantai kayu dan mural", go="Tanya admin acara", wa="acara", msg="Halo admin Pilarmas, saya mau tanya sewa Saung bambu."),
+  card("Pendopo", "Pendopo beratap dengan lantai kayu, untuk kegiatan rombongan dan komunitas.", img="pendopo", alt="Pendopo kayu di area Pilarmas", go="Tanya admin acara", wa="acara", msg="Halo admin Pilarmas, saya mau tanya sewa pendopo."),
+  card("Area beratap dekat kolam", "Area terbuka beratap untuk acara, lomba, dan family gathering.", img="area-acara", alt="Area beratap dengan lantai kayu di dekat kolam Pilarmas", go="Minta penawaran", wa="acara", msg="Halo admin Pilarmas, saya mau tanya area untuk acara."),
+  card("Gazebo keluarga", "Gazebo untuk paket ulang tahun Reguler dan arisan santai di hari kerja.", go="Lihat paket ulang tahun", href="ulang-tahun.html"),
+], alt=True)
+b += section("olahraga", "Olahraga & edukasi", "Bukan hanya berenang. Ada tempat main badminton dan belajar di luar kelas.", [
+  card("GOR badminton", "Lapangan badminton indoor dengan atap tinggi dan lantai karpet lapangan.", img="gor", alt="Lapangan badminton indoor GOR Pilarmas", go="Tanya jadwal sewa", wa="kolam", msg="Halo admin Pilarmas, saya mau tanya jadwal sewa GOR badminton.", big=True),
+  card("Kebun anggur edukasi", "Kebun anggur untuk Edu Trip sekolah: anak melihat langsung cara merawat dan memetik anggur.", img="edu-trip", alt="Kunjungan TK ke kebun anggur Pilarmas", go="Lihat Edu Trip", href="edu-wisata.html#sekolah"),
+  card("Area manasik", "Area untuk latihan manasik haji anak TK dan PAUD.", img="manasik", alt="Acara manasik rombongan sekolah di Pilarmas", go="Booking rombongan sekolah", href=BOOK_SEKOLAH),
+])
+b += f'''<section class="band" id="lainnya" style="background:var(--water-3)"><div class="wrap"><div class="sec-head"><h2>Fasilitas lainnya</h2><p class="lead">Yang ikut membuat kunjungan lebih nyaman.</p></div>
+<ul class="facts"><li>Raja Coffee Pilar Mas</li><li>Parkir mobil dan motor</li><li>Meja dan tenda untuk acara</li><li>Sound sederhana untuk acara</li></ul>
+<p style="margin-top:16px;color:var(--sub)">Ingin memastikan fasilitas tertentu sebelum datang? <a data-wa="kolam" data-msg="Halo admin Pilarmas, saya mau tanya fasilitas di Pilarmas." href="#kontak">Tanya admin kolam lewat WhatsApp</a>.</p>
+</div></section>'''
+b += f'''<section class="band" id="lokasi"><div class="wrap visit">
+  <div><h2>Lokasi & jam buka</h2><p class="lead">Udara Sukabumi yang sejuk, kolam yang bersih, dan tempat duduk teduh untuk orang tua.</p>
+  <dl><dt>Lokasi</dt><dd>Baros, Kota Sukabumi, Jawa Barat 43161</dd><dt>Senin–Kamis</dt><dd>09.00–17.00</dd><dt>Sabtu–Minggu</dt><dd>08.00–17.00</dd><dt>Jumat</dt><dd>Libur</dd><dt>Tiket</dt><dd>Rp 20.000, dewasa dan anak</dd></dl>
+  <div class="cta"><a class="btn wa" href="https://www.google.com/maps/search/?api=1&query=Kolam+Renang+Pilar+Mas&query_place_id=ChIJv0X-8mlHaC4R28F2sM2gNaU">Buka di Google Maps</a><a class="btn ghost" href="{BOOKING}">Booking rombongan</a></div></div>
+  <figure class="map"><img src="assets/peta-pilarmas.webp" alt="Peta ilustrasi kawasan Pilarmas: kolam renang, gazebo, gedung, dan sawah di sekitarnya" width="669" height="909" loading="lazy"><figcaption>Peta ilustrasi kawasan Pilarmas</figcaption></figure>
+</div></section>'''
+b += foot()
+write("fasilitas.html", b)
 
 # ======================= ULANG TAHUN =======================
 PK = [("hemat", "Hemat", 40000, 50000, "Pesta simpel, boleh bawa kue sendiri", "Senin sampai Kamis, 2 jam", ["Tiket renang anak", "Area pesta di pinggir kolam", "Snack box: roti 2 pcs dan air mineral", "Balon dan backdrop Happy Birthday", "MC dan games air oleh pelatih kami", "Topi ulang tahun dan undangan digital", "Hadiah untuk yang berulang tahun"], False),
