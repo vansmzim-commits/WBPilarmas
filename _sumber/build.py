@@ -573,13 +573,33 @@ b += section("kelas", "Kelas sesuai usia", "Setiap murid baru ikut tes penempata
   card("Kelas privat", "Satu guru untuk satu murid, jadwal fleksibel, materi sesuai kebutuhan.", "Tanya biaya per pertemuan", tag="Semua usia", go="Tanya jadwal", wa="hdstar"),
 ], ch="tanbo")
 # --- HD Junior: Kelas BIMBA usia 4–6 tahun (bagian dari HD Star) ---
-HDJ_LOGO = '<img src="assets/logo-hdjunior.webp" alt="Logo HD Junior: Teman Belajar, Bertumbuh dan Berkarakter" width="320" height="190" loading="lazy" style="width:min(320px,70vw);height:auto">'
-b += section("junior", "HD Junior: Kelas BIMBA usia 4–6 tahun", "Program belajar anak usia dini dari keluarga HD Star. Teman belajar, bertumbuh, dan berkarakter, di Area Kolam Renang Pilar Mas.", [
-  card("Kelas BIMBA HD Junior", "Belajar dengan metode Student Centre: anak aktif, kreatif, percaya diri, dan senang belajar. Mengembangkan kognitif, bahasa, sosial, motorik, dan kemandirian.", "Rp 250.000/bulan (promo, normal Rp 400.000)", "Biaya administrasi Rp 350.000 sekali di awal. Paket minimal 6 bulan.", tag="Baru · Usia 4–6 tahun", go="Daftar online", href=DAFTAR_HDJ, big=True,
-       bullets=["Kaos program & rompi", "Buku Pegangan Orang Tua", "Buku Latihan siswa", "Kurikulum & buku pegangan untuk guru"]),
-  card("Pilih waktu belajar", "Kelas pagi, siang, atau sore. Admin HD Junior mengonfirmasi jadwal pastinya lewat WhatsApp.", "Hubungi Fiska", "0857-2112-2647", go="Tanya admin HD Junior", wa="hdjunior", msg="Halo admin HD Junior, saya mau tanya Kelas BIMBA untuk anak saya."),
-], extra='<div style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-top:20px">' + HDJ_LOGO + '<div style="flex:1;min-width:260px">' + perks(["Sesuai tahap perkembangan anak usia dini", "Interaktif & menyenangkan", "Tematik & holistik", "Kolaborasi sekolah dan orang tua", "Pembentukan karakter"]) + '</div></div>', alt=True)
-b += promo("Daftar Kelas BIMBA HD Junior", "Isi formulir online 3 langkah. Admin menghubungi Anda lewat WhatsApp untuk jadwal kelas.", "Daftar HD Junior", href=DAFTAR_HDJ)
+# Tampilan khusus memakai warna brand HD Junior (navy #0B2D6B, kuning #FFC700 + aksen ceria). CSS: .hdj di assets/style.css
+HDJ_KEUNGGULAN = [("🧸", "Sesuai usia dini", "Materi mengikuti tahap perkembangan anak 4–6 tahun."), ("🎨", "Interaktif & seru", "Lagu, gerak, mewarnai, dan permainan setiap pertemuan."),
+                  ("🧩", "Tematik & holistik", "Kognitif, bahasa, sosial, dan motorik tumbuh bersama."), ("🏡", "Sekolah + orang tua", "Buku pegangan supaya belajar berlanjut di rumah."),
+                  ("⭐", "Berkarakter", "Mandiri, percaya diri, sopan, dan berani tampil.")]
+HDJ_LANGKAH = [("Isi formulir online", "3 langkah singkat: data anak, waktu belajar, dan data orang tua."), ("Admin menghubungi", "Fiska mengonfirmasi jadwal kelas lewat WhatsApp."), ("Mulai belajar", "Anak menerima kaos, rompi, dan buku, lalu mulai kelas.")]
+hdj_wa = 'data-wa="hdjunior" data-msg="Halo admin HD Junior, saya mau tanya Kelas BIMBA untuk anak saya." href="#kontak"'
+b += f'''<section class="band hdj" id="junior"><div class="wrap">
+  <div class="hdj-hero">
+    <div class="hdj-copy">
+      <img class="hdj-logo" src="assets/logo-hdjunior.webp" alt="HD Junior: Teman Belajar, Bertumbuh dan Berkarakter" width="640" height="380" loading="lazy">
+      <p class="hdj-eyebrow"><span>Baru dari HD Star</span><span>Usia 4–6 tahun</span></p>
+      <h2>Kelas BIMBA <em>HD Junior</em></h2>
+      <p class="hdj-lead">Program belajar anak usia dini dengan metode <b>Student Centre</b>: anak aktif, kreatif, percaya diri, dan senang belajar. Kelasnya di Area Kolam Renang Pilar Mas, Sukabumi.</p>
+      <div class="hdj-price"><span class="hdj-promo">Promo pendaftaran</span><s>Rp 400.000</s><strong>Rp 250.000<small>/bulan</small></strong><p>Biaya administrasi Rp 350.000 sekali di awal · paket minimal 6 bulan</p></div>
+      <div class="hdj-cta"><a class="btn hdj-btn" href="{DAFTAR_HDJ}">Daftar HD Junior</a><a class="btn hdj-btn-wa" {hdj_wa}>{I["wa"]}Tanya admin</a></div>
+    </div>
+    <figure class="hdj-photo"><img src="assets/foto-hdjunior-anak.webp" alt="Dua anak berseragam HD Junior tersenyum saat belajar" width="570" height="382" loading="lazy">
+      <span class="hdj-float hdj-f1">🎒 Student Centre</span><span class="hdj-float hdj-f2">🕘 Pagi · Siang · Sore</span></figure>
+  </div>
+  <div class="hdj-perks">{"".join(f'<div class="hdj-perk" style="--c:{c}"><span aria-hidden="true">{ic}</span><h3>{E(t)}</h3><p>{E(d)}</p></div>' for (ic, t, d), c in zip(HDJ_KEUNGGULAN, ["#00B6CB", "#FF7A00", "#63B300", "#8E24AA", "#E4002B"]))}</div>
+  <div class="hdj-kit">
+    <figure><img src="assets/foto-hdjunior-seragam.webp" alt="Kaos program dan rompi HD Junior" width="436" height="520" loading="lazy"><figcaption><b>Kaos program & rompi</b>Navy dengan lis kuning, logo bordir. Sudah termasuk.</figcaption></figure>
+    <figure><img src="assets/foto-hdjunior-buku.webp" alt="Buku Pegangan Guru, Buku Pegangan Orang Tua, dan Buku Latihan HD Junior" width="650" height="325" loading="lazy"><figcaption><b>Buku latihan & buku pegangan orang tua</b>Lembar aktivitas tematik, plus panduan mendampingi anak belajar di rumah.</figcaption></figure>
+  </div>
+  <ol class="hdj-steps">{"".join(f"<li><b>{i}</b><h3>{E(t)}</h3><p>{E(d)}</p></li>" for i, (t, d) in enumerate(HDJ_LANGKAH, 1))}</ol>
+  <div class="hdj-cta hdj-cta-end"><a class="btn hdj-btn" href="{DAFTAR_HDJ}">Daftar sekarang</a><a class="btn hdj-btn-wa" {hdj_wa}>{I["wa"]}Chat Fiska 0857-2112-2647</a></div>
+</div></section>'''
 b += promo("Daftar HD Star secara online", "Isi formulir pendaftaran siswa, lalu admin menghubungi Anda untuk jadwal kelas coba.", "Buka formulir pendaftaran", href="https://daftarsiswahd.pilarmas.online/")
 b += section("khusus", "Program khusus", None, [
   card("Kelas pagi hari kerja", "Senin sampai Jumat pagi, untuk anak usia dini, homeschooling, atau anak yang sekolah siang.", "Tanya biaya", tag="Baru", go="Tanya jadwal", wa="hdstar"),
