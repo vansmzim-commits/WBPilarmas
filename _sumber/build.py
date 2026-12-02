@@ -11,6 +11,7 @@ E = html.escape
 # Form booking online rombongan sekolah, komunitas & ulang tahun (workflow n8n "ED · Form Booking Rombongan & Ulang Tahun").
 # Kalau subdomain booking.pilarmas.online sudah dipasang di Caddy, cukup ganti alamat ini lalu build ulang.
 BOOKING = "https://n8n.pilarmas.online/webhook/form/booking"
+DAFTAR_HDJ = "https://n8n.pilarmas.online/webhook/form/hdjunior"  # formulir pendaftaran Kelas BIMBA HD Junior (n8n → sistem HD Junior)
 BOOK_SEKOLAH, BOOK_KOMUNITAS, BOOK_ULTAH = BOOKING + "?jenis=sekolah", BOOKING + "?jenis=komunitas", BOOKING + "?jenis=ultah"
 
 # Kode pelacakan Konektor (dipasang di halaman Edu Wisata).
@@ -43,8 +44,8 @@ DIVS = [
    ("Tiket & langganan", "edu-wisata.html#tiket"), ("Fasilitas", "fasilitas.html"), ("Les renang", "edu-wisata.html#les"), ("Paket ulang tahun", "ulang-tahun.html"),
    ("Arisan & keluarga", "edu-wisata.html#arisan"), ("Komunitas & perusahaan", "edu-wisata.html#komunitas"),
    ("Sekolah & edukasi", "edu-wisata.html#sekolah"), ("Program musiman", "edu-wisata.html#musiman")]),
- ("HD Star Course", "hd-star.html", "#B68A4A", "Les bahasa Inggris untuk anak dan remaja.", [
-   ("Kelas sesuai usia", "hd-star.html#kelas"), ("Program khusus", "hd-star.html#khusus"), ("Untuk sekolah", "hd-star.html#sekolah"), ("Cara daftar", "hd-star.html#daftar")]),
+ ("HD Star Course", "hd-star.html", "#B68A4A", "Les bahasa Inggris & Kelas BIMBA HD Junior.", [
+   ("Kelas sesuai usia", "hd-star.html#kelas"), ("HD Junior (BIMBA 4–6 th)", "hd-star.html#junior"), ("Program khusus", "hd-star.html#khusus"), ("Untuk sekolah", "hd-star.html#sekolah"), ("Cara daftar", "hd-star.html#daftar")]),
  ("Globe.Net", "globe-net.html", "#3B6FB6", "Internet rumah dan usaha di Sukabumi.", [
    ("Internet rumah", "globe-net.html#rumah"), ("Usaha & kantor", "globe-net.html#usaha"), ("Cara pasang", "globe-net.html#pasang")]),
  ("Hydro Pilarmas", "hydro.html", "#2FA58A", "Air minum galon, diantar ke tempat Anda.", [
@@ -142,7 +143,7 @@ def topbar(active):
 </div>'''
 
 def foot():
-    btns = [("kolam", "Kolam renang & tiket"), ("les", "Les renang"), ("acara", "Ulang tahun & acara"), ("hdstar", "HD Star Course"), ("globenet", "Globe.Net"), ("hydro", "Hydro Pilarmas"), ("gh", "Global Hospitality")]
+    btns = [("kolam", "Kolam renang & tiket"), ("les", "Les renang"), ("acara", "Ulang tahun & acara"), ("hdstar", "HD Star Course"), ("hdjunior", "HD Junior (BIMBA)"), ("globenet", "Globe.Net"), ("hydro", "Hydro Pilarmas"), ("gh", "Global Hospitality")]
     return f'''<footer class="foot" id="kontak">
   {char("bae", "foot-char")}
   <div class="rope"></div>
@@ -562,15 +563,23 @@ b += foot()
 write("ulang-tahun.html", b)
 
 # ======================= HD STAR =======================
-b = head("HD Star Course Pilarmas", "Les bahasa Inggris HD Star Course untuk anak dan remaja di Sukabumi.") + topbar("hd-star.html")
+b = head("HD Star Course Pilarmas", "Les bahasa Inggris HD Star Course untuk anak dan remaja, dan Kelas BIMBA HD Junior untuk anak usia 4–6 tahun di Sukabumi.") + topbar("hd-star.html")
 b += pagehero("HD Star Course", "Anak berani bicara bahasa Inggris", "Kelas kecil, belajar aktif, dan banyak praktik bicara. Ada kelas di luar ruangan supaya anak tidak bosan.", f'<a class="btn brass" href="https://daftarsiswahd.pilarmas.online/">Daftar online</a><a class="btn ghost" data-wa="hdstar" data-msg="Halo HD Star, saya mau tanya kelas untuk anak saya." href="#kontak">{I["wa"]}Tanya admin</a>', mascot="logo-hdstar.webp")
-b += subnav([("Kelas", "kelas"), ("Program khusus", "khusus"), ("Untuk sekolah", "sekolah"), ("Cara daftar", "daftar"), ("Galeri", "kegiatan"), ("Tanya jawab", "faq")])
+b += subnav([("Kelas", "kelas"), ("HD Junior", "junior"), ("Program khusus", "khusus"), ("Untuk sekolah", "sekolah"), ("Cara daftar", "daftar"), ("Galeri", "kegiatan"), ("Tanya jawab", "faq")])
 b += section("kelas", "Kelas sesuai usia", "Setiap murid baru ikut tes penempatan, lalu orang tua menerima laporan perkembangan berkala.", [
   card("Kids English", "Usia 5 sampai 8 tahun. Kosakata, lagu, cerita, dan games.", "Tanya biaya bulanan", tag="Anak", go="Tanya jadwal", wa="hdstar"),
   card("Juniors English", "Usia 9 sampai 12 tahun. Percakapan sehari-hari, membaca, dan menulis sederhana.", "Tanya biaya bulanan", tag="Paling diminati", go="Tanya jadwal", wa="hdstar", big=True),
   card("Teens Conversation", "Usia 13 sampai 17 tahun. Speaking, presentasi, dan persiapan ujian sekolah.", "Tanya biaya bulanan", tag="Remaja", go="Tanya jadwal", wa="hdstar"),
   card("Kelas privat", "Satu guru untuk satu murid, jadwal fleksibel, materi sesuai kebutuhan.", "Tanya biaya per pertemuan", tag="Semua usia", go="Tanya jadwal", wa="hdstar"),
 ], ch="tanbo")
+# --- HD Junior: Kelas BIMBA usia 4–6 tahun (bagian dari HD Star) ---
+HDJ_LOGO = '<img src="assets/logo-hdjunior.webp" alt="Logo HD Junior: Teman Belajar, Bertumbuh dan Berkarakter" width="320" height="190" loading="lazy" style="width:min(320px,70vw);height:auto">'
+b += section("junior", "HD Junior: Kelas BIMBA usia 4–6 tahun", "Program belajar anak usia dini dari keluarga HD Star. Teman belajar, bertumbuh, dan berkarakter, di Area Kolam Renang Pilar Mas.", [
+  card("Kelas BIMBA HD Junior", "Belajar dengan metode Student Centre: anak aktif, kreatif, percaya diri, dan senang belajar. Mengembangkan kognitif, bahasa, sosial, motorik, dan kemandirian.", "Rp 250.000/bulan (promo, normal Rp 400.000)", "Biaya administrasi Rp 350.000 sekali di awal. Paket minimal 6 bulan.", tag="Baru · Usia 4–6 tahun", go="Daftar online", href=DAFTAR_HDJ, big=True,
+       bullets=["Kaos program & rompi", "Buku Pegangan Orang Tua", "Buku Latihan siswa", "Kurikulum & buku pegangan untuk guru"]),
+  card("Pilih waktu belajar", "Kelas pagi, siang, atau sore. Admin HD Junior mengonfirmasi jadwal pastinya lewat WhatsApp.", "Hubungi Fiska", "0857-2112-2647", go="Tanya admin HD Junior", wa="hdjunior", msg="Halo admin HD Junior, saya mau tanya Kelas BIMBA untuk anak saya."),
+], extra='<div style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-top:20px">' + HDJ_LOGO + '<div style="flex:1;min-width:260px">' + perks(["Sesuai tahap perkembangan anak usia dini", "Interaktif & menyenangkan", "Tematik & holistik", "Kolaborasi sekolah dan orang tua", "Pembentukan karakter"]) + '</div></div>', alt=True)
+b += promo("Daftar Kelas BIMBA HD Junior", "Isi formulir online 3 langkah. Admin menghubungi Anda lewat WhatsApp untuk jadwal kelas.", "Daftar HD Junior", href=DAFTAR_HDJ)
 b += promo("Daftar HD Star secara online", "Isi formulir pendaftaran siswa, lalu admin menghubungi Anda untuk jadwal kelas coba.", "Buka formulir pendaftaran", href="https://daftarsiswahd.pilarmas.online/")
 b += section("khusus", "Program khusus", None, [
   card("Kelas pagi hari kerja", "Senin sampai Jumat pagi, untuk anak usia dini, homeschooling, atau anak yang sekolah siang.", "Tanya biaya", tag="Baru", go="Tanya jadwal", wa="hdstar"),
@@ -587,7 +596,7 @@ b += kegiatan("kegiatan", "Galeri kegiatan", "Lomba dan kegiatan siswa HD Star. 
   ("foto-spelling-bee", "Spelling Bee Contest", "Juni 2026", "Peserta Spelling Bee Contest HD Star di panggung", "tall"),
   ("g-spelling-bee-2", "Peserta tampil di panggung", "Juni 2026", "Peserta menjawab soal di depan juri Spelling Bee HD Star", "tall"),
 ], "hdstar", extra='<div class="k-note">' + char("tanbo", "k-note-char") + '<h3>Mau anak ikut kegiatan seperti ini?</h3><p>Siswa HD Star berlatih bicara bahasa Inggris di kelas, lalu tampil di acara seperti Spelling Bee.</p><a class="btn brass" href="https://daftarsiswahd.pilarmas.online/">Daftar online</a></div>')
-b += faq("Tanya jawab", [("Berapa murid dalam satu kelas?", "Kelas dibuat kecil supaya setiap anak mendapat giliran bicara. Tanyakan jumlah pastinya ke admin."), ("Kalau anak tidak masuk, bisa diganti?", "Tanyakan kebijakan kelas pengganti ke admin saat mendaftar."), ("Apakah ada kelas untuk dewasa?", "Saat ini kelas difokuskan untuk anak dan remaja. Kelas privat bisa untuk dewasa.")])
+b += faq("Tanya jawab", [("Berapa murid dalam satu kelas?", "Kelas dibuat kecil supaya setiap anak mendapat giliran bicara. Tanyakan jumlah pastinya ke admin."), ("Kalau anak tidak masuk, bisa diganti?", "Tanyakan kebijakan kelas pengganti ke admin saat mendaftar."), ("Apakah ada kelas untuk dewasa?", "Saat ini kelas difokuskan untuk anak dan remaja. Kelas privat bisa untuk dewasa."), ("Anak saya baru 4 tahun, bisa ikut?", "Bisa. Untuk anak 4 sampai 6 tahun ada Kelas BIMBA HD Junior dengan SPP promo Rp 250.000 per bulan. Daftar lewat formulir HD Junior atau tanya admin HD Junior.")])
 b += foot()
 write("hd-star.html", b)
 
