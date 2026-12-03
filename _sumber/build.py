@@ -291,8 +291,8 @@ TILES = [
  ("Kumpul keluarga besar", "Area semi-privat, prasmanan, dan renang untuk semua.", "Mulai Rp 75.000/orang", "Edu Wisata", "edu-wisata.html#arisan", "keluarga"),
  ("Family gathering kantor", "Lomba air, doorprize, dan prasmanan untuk karyawan dan keluarganya.", "Mulai Rp 75.000/orang", "Edu Wisata", "edu-wisata.html#komunitas", "komunitas"),
  ("Edu Trip sekolah", "Tiga pos belajar: renang, air bersih, dan bahasa Inggris.", "Mulai Rp 45.000/siswa", "Edu Wisata", "edu-wisata.html#sekolah", "sekolah anak"),
- ("Renang PJOK sekolah", "Pelajaran renang untuk SD dan SMP, kontrak per semester.", "Mulai Rp 15.000/siswa", "Edu Wisata", "edu-wisata.html#les", "sekolah"),
- ("Dewasa & kelas wanita", "Belajar berenang dari nol, ada kelas dengan pelatih wanita.", "Mulai Rp 300.000/bulan", "Edu Wisata", "edu-wisata.html#les", "dewasa"),
+ ("Kelas private renang", "Satu pelatih untuk satu anak, jadwal diatur bersama admin.", "Tanya admin", "Edu Wisata", "edu-wisata.html#les", "anak dewasa"),
+ ("Les renang dewasa", "Dewasa juga boleh ikut kelas renang setiap Minggu pukul 13.30.", ("Rp 250.000", "Rp 200.000/bulan"), "Edu Wisata", "edu-wisata.html#les", "dewasa"),
  ("Les bahasa Inggris", "Kelas Kids, Juniors, dan Teens dengan banyak praktik bicara.", "Tanya biaya", "HD Star", "hd-star.html#kelas", "anak"),
  ("Splash & Speak Camp", "Camp libur sekolah: renang pagi dan bahasa Inggris.", "Mulai Rp 350.000/anak", "HD Star + Edu Wisata", "edu-wisata.html#musiman", "anak sekolah"),
  ("Internet rumah", "Pilih kecepatan sesuai jumlah perangkat di rumah.", "Tanya paket", "Globe.Net", "globe-net.html#rumah", "rumah"),
@@ -399,20 +399,17 @@ b += f'''<section class="band" id="fasilitas"><div class="wrap"><div class="sec-
 <ul class="facts" style="margin-top:18px"><li>Raja Coffee Pilar Mas</li><li>GOR badminton</li><li>Area manasik</li><li>Parkir mobil dan motor</li></ul>
 <div class="cta" style="margin-top:20px"><a class="btn brass" href="fasilitas.html">Lihat semua fasilitas</a></div>
 </div></section>'''
-ladder = '<div class="ladder" aria-label="Jenjang les renang">' + "".join(f"<div><b>{i}</b><strong>{E(t)}</strong><small>{E(s)}</small></div>" for i, (t, s) in enumerate([("Si Kecil", "3–5 tahun, kenalan dengan air"), ("Pemula", "Berani masuk air, mengapung"), ("Dasar", "Gaya bebas dan gaya dada"), ("Mahir", "Empat gaya, napas teratur"), ("Prestasi", "Teknik dan persiapan lomba")], 1)) + "</div>"
-b += f'''<section class="band" id="les" style="background:var(--water-3)"><div class="wrap"><div class="sec-head">{char("kuya", "sec-char")}<h2>Les renang untuk semua usia</h2><p class="lead">Anak naik level setelah lulus tes, biasanya setiap 2 sampai 3 bulan, dan mendapat sertifikat.</p></div>{ladder}<div class="cards">'''
+LES_INFO = "Pendaftaran Rp 100.000 sekali. 4 pertemuan sebulan"
+b += f'''<section class="band" id="les" style="background:var(--water-3)"><div class="wrap"><div class="sec-head">{char("kuya", "sec-char")}<h2>Les renang</h2><p class="lead">Kelas setiap Minggu pukul 13.30 selama 90 menit, satu pelatih untuk 4 sampai 5 anak. Pelatih bersertifikat PRSI.</p></div><div class="cards">'''
 b += "".join([
-  card("Kelas coba", "Satu sesi percobaan dan tes level, supaya anak masuk kelas yang tepat.", "Rp 35.000", "Dipotong dari biaya bulan pertama kalau lanjut", tag="Mulai di sini", go="Daftar online", href="https://daftarlesrenang.pilarmas.online/"),
-  card("Kelas Si Kecil", "Usia 3 sampai 5 tahun bersama orang tua. Belajar tidak takut air sambil bermain.", "Mulai Rp 250.000/bulan", "4 sampai 8 pertemuan", tag="Anak", go="Tanya jadwal", wa="les"),
-  card("Grup anak: Pemula, Dasar, Mahir", "Mulai usia 6 tahun, 4 sampai 5 anak per pelatih, setiap Minggu pukul 13.30 selama 90 menit.", ("Rp 250.000", "Rp 200.000/bulan"), "4 pertemuan sebulan. Pendaftaran Rp 100.000 sekali", tag="Paling diminati", go="Tanya jadwal", wa="les", big=True, img="kolam-anak", alt="Anak-anak belajar di kolam anak Pilarmas"),
-  card("Privat dan semi-privat", "Satu atau dua orang per pelatih, untuk anak atau dewasa yang ingin cepat bisa.", "Mulai Rp 400.000/bulan", "4 atau 8 pertemuan", tag="Anak & dewasa", go="Tanya jadwal", wa="les"),
-  card("Dewasa pemula", "Untuk orang tua yang belum bisa berenang. Jadwal pagi di hari kerja.", "Mulai Rp 300.000/bulan", "8 pertemuan", tag="Dewasa", go="Tanya jadwal", wa="les"),
-  card("Kelas khusus wanita", "Pelatih wanita dan jam khusus, nyaman untuk ibu-ibu dan muslimah.", "Mulai Rp 300.000/bulan", "8 pertemuan", tag="Dewasa", go="Tanya jadwal", wa="les"),
-  card("Tim prestasi", "Latihan teknik empat gaya dan persiapan lomba untuk anak yang sudah mahir.", "Mulai Rp 400.000/bulan", tag="Lanjutan", go="Tanya seleksi", wa="les"),
-  card("Renang PJOK sekolah", "Kerja sama dengan SD dan SMP. Pelatih dari kami, jadwal hari kerja.", "Mulai Rp 15.000/siswa per pertemuan", "Kontrak per semester", tag="Sekolah", go="Ajukan kerja sama", wa="les"),
+  card("Les renang anak", "Mulai usia 6 tahun, 4 sampai 5 anak per pelatih, setiap Minggu pukul 13.30 selama 90 menit. Anak yang masih takut air tetap diperhatikan pelatih.", ("Rp 250.000", "Rp 200.000/bulan"), LES_INFO, tag="Paling diminati", go="Daftar online", href="https://daftarlesrenang.pilarmas.online/", big=True, img="kolam-anak", alt="Anak-anak belajar di kolam anak Pilarmas"),
+  card("Les renang dewasa", "Dewasa yang ingin belajar berenang juga boleh ikut kelas setiap Minggu pukul 13.30.", ("Rp 250.000", "Rp 200.000/bulan"), LES_INFO, tag="Dewasa", go="Daftar online", href="https://daftarlesrenang.pilarmas.online/"),
+  card("Kelas private", "Satu pelatih untuk satu anak. Biaya dan jadwal diatur bersama admin.", "Tanya admin", tag="Private", go="Tanya admin les", wa="les", msg="Halo admin Pilarmas, saya mau tanya kelas private les renang."),
+  card("Jadi member", "Peserta les menjadi member: tidak bayar tiket masuk saat les dan bisa berenang selama masa member. Satu anak boleh didampingi satu orang dewasa tanpa tiket.", tag="Untuk peserta"),
+  card("Anak di bawah 6 tahun", "Belum bisa ikut les. Si kecil tetap bisa bermain di 4 kolam anak dengan pendampingan orang tua.", "Tiket Rp 20.000", tag="Si kecil", go="Lihat tiket", href="#tiket"),
 ])
-b += "</div>" + perks(["Diskon untuk kakak-adik", "Bayar 3 bulan, gratis 1 sesi", "Sertifikat setiap naik level", "Rapor kemajuan untuk orang tua"]) + "</div></section>"
-b += promo("Daftar les renang secara online", "Isi formulir pendaftaran, lalu admin menghubungi Anda untuk tes level dan jadwal kelas.", "Buka formulir les renang", href="https://daftarlesrenang.pilarmas.online/")
+b += "</div>" + perks(["Pelatih bersertifikat PRSI", "Peserta jadi member", "1 pendamping dewasa gratis tiket", "Bayar pendaftaran di loket"]) + "</div></section>"
+b += promo("Daftar les renang secara online", "Isi formulir pendaftaran, lalu admin menghubungi Anda untuk konfirmasi jadwal kelas.", "Buka formulir les renang", href="https://daftarlesrenang.pilarmas.online/")
 b += section("ultah", "Paket ulang tahun anak", "Untuk 20 anak, sudah termasuk tiket renang, dekor, snack, MC, dan games air.", [
   card("Hemat", "Pesta simpel di pinggir kolam, boleh bawa kue sendiri. Senin sampai Kamis, 2 jam.", "Rp 40.000/anak", go="Lihat isi paket", href="ulang-tahun.html#paket"),
   card("Reguler", "Ditambah nasi box, kue 18 cm, dekor tema, goodie bag, dan gazebo. 2,5 jam.", "Rp 85.000/anak", tag="Paling laris", go="Lihat isi paket", href="ulang-tahun.html#paket", big=True),
@@ -472,7 +469,7 @@ b += section("kolam", "Kolam renang", "Kolam dewasa dan kolam anak dengan pemand
   card("Kolam utama", "Kolam besar berair jernih dengan latar pegunungan, dikelilingi taman, meja teduh, dan gazebo di pinggir kolam.", "Tiket Rp 20.000, dewasa dan anak", img="kolam-gunung", alt="Kolam utama Pilarmas dengan pegunungan di belakangnya", go="Lihat tiket", href="edu-wisata.html#tiket", big=True),
   card("Kolam anak dan perosotan", "Kolam dangkal dengan perosotan dan air mancur, tempat anak bermain dan belajar renang.", img="kolam-perosotan", alt="Kolam anak Pilarmas dengan perosotan", go="Lihat les renang", href="edu-wisata.html#les"),
   card("Suasana kolam", "Kolam ramai tapi tetap nyaman, dengan meja dan kursi untuk orang tua di tepi kolam.", img="kolam-utama", alt="Anak-anak berenang di kolam utama Pilarmas", go="Sewa kolam privat", href="edu-wisata.html#tiket"),
-  card("Pelatih renang", "Pelatih renang tersedia untuk les anak, dewasa, dan kelas khusus wanita. Anak berenang dengan pendampingan orang tua.", go="Tanya admin kolam", wa="kolam", msg="Halo admin Pilarmas, saya mau tanya soal pelatih renang."),
+  card("Pelatih renang", "Pelatih bersertifikat PRSI untuk les renang anak mulai usia 6 tahun dan dewasa. Anak berenang dengan pendampingan orang tua.", go="Tanya admin kolam", wa="kolam", msg="Halo admin Pilarmas, saya mau tanya soal pelatih renang."),
 ])
 b += section("taman", "Taman & area bermain anak", "Setelah berenang, anak masih bisa bermain dan keluarga bisa berfoto.", [
   card("Taman bermain anak", "Area bermain dengan wahana anak, rumput hijau, dan tempat duduk unik dari batang pohon.", img="taman-bermain", alt="Taman bermain anak Pilarmas dengan tulisan LOVE dan wahana anak", go="Tanya admin kolam", wa="kolam", msg="Halo admin Pilarmas, saya mau tanya taman bermain anak.", big=True),
