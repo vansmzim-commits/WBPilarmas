@@ -4,7 +4,7 @@
 const ANIM = ["bae", "kuya", "tanbo", "monpil", "bungjin", "halaf"];
 const RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (RM) document.querySelectorAll("img[data-still]").forEach((im) => { im.src = im.dataset.still; });
-const WA = { kolam: "6285797810150", les: "6285797810150", acara: "6285797810150", hdstar: "628119782025", globenet: "6281563368849", hydro: "628139522476", gh: "628119112025" };
+const WA = { kolam: "6285797810150", les: "6285797810150", acara: "6285797810150", hdstar: "628119782025", hdjunior: "6285721122647", globenet: "6281563368849", hydro: "628139522476", gh: "628119112025" };
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];

@@ -409,3 +409,60 @@ ol.steps{padding:0;margin:0}
 @keyframes eq{0%,100%{height:30%}50%{height:100%}}
 @media (max-width:560px){.music{height:44px;padding:0 12px}.music .mlbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
 @media (prefers-reduced-motion:reduce){.music .eq i{animation:none;height:70%}}
+
+/* ---------- HD Junior (Kelas BIMBA 4–6 th) — warna brand HD Junior ---------- */
+.hdj{--hn:#0B2D6B;--hy:#FFC700;position:relative;overflow:hidden;color:#16213D;
+  background:radial-gradient(520px 320px at 92% 8%,#FFF1B3 0,transparent 70%),radial-gradient(480px 300px at 4% 96%,#D7F4FA 0,transparent 70%),#FFFDF6}
+.hdj::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background:radial-gradient(circle,#00B6CB 0 4px,transparent 5px) 6% 14%/1px 1px no-repeat,radial-gradient(circle,#FF7A00 0 5px,transparent 6px) 48% 6%/1px 1px no-repeat,
+  radial-gradient(circle,#8E24AA 0 4px,transparent 5px) 96% 54%/1px 1px no-repeat,radial-gradient(circle,#63B300 0 5px,transparent 6px) 30% 92%/1px 1px no-repeat}
+.hdj .wrap{position:relative}
+.hdj-hero{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.hdj-logo{width:min(250px,62vw);height:auto;margin:0 0 6px -6px}
+.hdj-eyebrow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.hdj-eyebrow span{font:700 13px var(--body);padding:6px 12px;border-radius:999px;background:var(--hn);color:#fff}
+.hdj-eyebrow span+span{background:var(--hy);color:var(--hn)}
+.hdj h2{color:var(--hn);font-size:clamp(32px,4.2vw,52px)}
+.hdj h2 em{font-style:normal;background:linear-gradient(90deg,#00B6CB,#FF7A00 45%,#E4002B 70%,#8E24AA);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hdj-lead{font-size:17.5px;color:#3B4A66;margin:12px 0 18px;max-width:52ch}
+.hdj-price{display:inline-grid;grid-template-columns:auto auto;align-items:baseline;gap:4px 14px;padding:16px 20px;border-radius:22px;background:#fff;border:3px dashed var(--hy);box-shadow:0 10px 24px -14px rgba(11,45,107,.45)}
+.hdj-promo{grid-column:1/-1;justify-self:start;font:700 12.5px var(--body);text-transform:uppercase;letter-spacing:.06em;color:#fff;background:#E4002B;padding:4px 10px;border-radius:999px;transform:rotate(-2deg)}
+.hdj-price s{color:#8A94A8;font-weight:600}
+.hdj-price strong{font:600 clamp(30px,3.4vw,40px)/1 var(--head);color:var(--hn)}
+.hdj-price strong small{font:600 16px var(--body);color:#3B4A66;margin-left:2px}
+.hdj-price p{grid-column:1/-1;font-size:13.5px;color:#55627A}
+.hdj-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.hdj-btn{background:var(--hn);color:var(--hy);box-shadow:0 5px 0 #061B45;transition:transform .12s,box-shadow .12s}
+.hdj-btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 #061B45}
+.hdj-btn-wa{background:#fff;color:var(--hn);border-color:var(--hn)}
+.hdj-btn-wa:hover{background:#FFF7D1}
+.hdj-photo{position:relative;margin:0;padding:12px;border-radius:38% 62% 48% 52%/42% 40% 60% 58%;background:conic-gradient(from 200deg,#FFC700,#FF7A00,#E4002B,#8E24AA,#00B6CB,#63B300,#FFC700);box-shadow:0 24px 40px -22px rgba(11,45,107,.55)}
+.hdj-photo img{width:100%;height:auto;aspect-ratio:570/382;object-fit:cover;border-radius:inherit;border:6px solid #fff}
+.hdj-float{position:absolute;font:700 14px var(--body);background:#fff;color:var(--hn);padding:9px 14px;border-radius:999px;box-shadow:0 10px 20px -10px rgba(11,45,107,.6);animation:hdjFloat 4.5s ease-in-out infinite}
+.hdj-f1{left:-6px;bottom:14%}.hdj-f2{right:-4px;top:8%;animation-delay:-2s}
+@keyframes hdjFloat{50%{transform:translateY(-8px)}}
+.hdj-perks{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:clamp(32px,5vw,56px)}
+.hdj-perk{background:#fff;border-radius:22px;padding:18px 16px;border-top:6px solid var(--c);box-shadow:0 10px 22px -16px rgba(11,45,107,.5);transition:transform .15s}
+.hdj-perk:hover{transform:translateY(-4px) rotate(-.6deg)}
+.hdj-perk span{display:grid;place-items:center;width:46px;height:46px;border-radius:16px;font-size:24px;background:color-mix(in srgb,var(--c) 16%,#fff);margin-bottom:10px}
+.hdj-perk h3{font-size:18px;color:var(--hn);margin-bottom:4px}
+.hdj-perk p{font-size:14px;color:#55627A;line-height:1.5}
+.hdj-kit{display:grid;grid-template-columns:.8fr 1.2fr;gap:16px;margin-top:22px}
+.hdj-kit figure{margin:0;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;background:var(--hn);color:#E7EEFB;border-radius:26px;padding:14px;overflow:hidden}
+.hdj-kit img{width:150px;height:150px;object-fit:cover;border-radius:18px;background:#fff}
+.hdj-kit figure+figure img{width:220px;object-fit:contain}
+.hdj-kit figcaption{font-size:14.5px;line-height:1.5}
+.hdj-kit b{display:block;font:600 19px var(--head);color:var(--hy);margin-bottom:4px}
+.hdj-steps{list-style:none;padding:0;margin:clamp(28px,4vw,44px) 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:none}
+.hdj-steps li{position:relative;background:#FFF7D1;border-radius:22px;padding:18px 18px 18px 74px;min-height:96px}
+.hdj-steps li b{position:absolute;left:16px;top:18px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:600 22px var(--head);background:var(--hn);color:var(--hy)}
+.hdj-steps h3{font-size:18px;color:var(--hn);margin-bottom:2px}
+.hdj-steps p{font-size:14px;color:#55627A}
+.hdj-cta-end{justify-content:center;margin-top:26px}
+@media (max-width:980px){.hdj-perks{grid-template-columns:repeat(2,1fr)}.hdj-perk:last-child{grid-column:1/-1}.hdj-kit{grid-template-columns:1fr}}
+@media (max-width:760px){.hdj-hero{grid-template-columns:1fr}.hdj-price{display:grid;grid-template-columns:1fr;width:100%}.hdj-price s{order:0}.hdj-perk p{font-size:13.5px}.hdj-photo{order:-1;max-width:520px;justify-self:center}.hdj-steps{grid-template-columns:1fr}
+  .hdj-kit figure{grid-template-columns:1fr;text-align:center}.hdj-kit img,.hdj-kit figure+figure img{width:100%;height:auto;max-height:240px}.hdj-cta .btn{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){.hdj-float{animation:none}.hdj-perk,.hdj-btn{transition:none}}
+
+/* harga coret */
+.price s{opacity:.55;font-weight:600;margin-right:6px;text-decoration-thickness:2px}
