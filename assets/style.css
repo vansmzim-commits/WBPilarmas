@@ -463,3 +463,6 @@ ol.steps{padding:0;margin:0}
 @media (max-width:760px){.hdj-hero{grid-template-columns:1fr}.hdj-price{display:grid;grid-template-columns:1fr;width:100%}.hdj-price s{order:0}.hdj-perk p{font-size:13.5px}.hdj-photo{order:-1;max-width:520px;justify-self:center}.hdj-steps{grid-template-columns:1fr}
   .hdj-kit figure{grid-template-columns:1fr;text-align:center}.hdj-kit img,.hdj-kit figure+figure img{width:100%;height:auto;max-height:240px}.hdj-cta .btn{flex:1 1 100%}}
 @media (prefers-reduced-motion:reduce){.hdj-float{animation:none}.hdj-perk,.hdj-btn{transition:none}}
+
+/* harga coret */
+.price s{opacity:.55;font-weight:600;margin-right:6px;text-decoration-thickness:2px}
