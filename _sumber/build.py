@@ -177,13 +177,18 @@ def pagehero(crumb, title, lead, cta=None, navy=False, mascot=False):
 def subnav(items):
     return f'<nav class="subnav" aria-label="Bagian halaman"><div class="wrap"><span class="pill" aria-hidden="true"></span>{"".join(f"<a href=\"#{a}\">{E(l)}</a>" for l, a in items)}</div></nav>'
 
+def harga(p):
+    """Harga biasa, atau (harga_coret, harga_baru) untuk harga coret."""
+    if isinstance(p, tuple): return f'<s>{E(p[0])}</s> {E(p[1])}'
+    return E(p)
+
 def card(title, desc, price=None, note=None, tag=None, go=None, href=None, wa=None, msg=None, big=False, bullets=None, img=None, alt=""):
     out = f'<article class="card{" big" if big else ""}{" has-ph" if img else ""}">'
     if img: out += f'<img class="ph" src="assets/foto-{img}.webp" alt="{E(alt)}" loading="lazy" width="1200" height="900">'
     if tag: out += f'<span class="tag">{E(tag)}</span>'
     out += f'<h3>{E(title)}</h3><p>{E(desc)}</p>'
     if bullets: out += "<ul>" + "".join(f"<li>{E(b)}</li>" for b in bullets) + "</ul>"
-    if price: out += f'<p class="price">{E(price)}</p>'
+    if price: out += f'<p class="price">{harga(price)}</p>'
     if note: out += f'<p class="note">{E(note)}</p>'
     if go:
         if wa: out += f'<a class="go" data-wa="{wa}" data-msg="{E(msg or ("Halo, saya mau tanya " + title))}" href="#kontak">{E(go)}</a>'
@@ -278,7 +283,7 @@ LIGHTBOX = '<dialog class="lb" id="lb" aria-label="Foto kegiatan"><button class=
 
 # ======================= BERANDA =======================
 TILES = [
- ("Les renang anak", "Kelas per level dari usia 3 tahun, ada sertifikat naik level.", "Mulai Rp 250.000/bulan", "Edu Wisata", "edu-wisata.html#les", "anak"),
+ ("Les renang anak", "Kelas grup mulai usia 6 tahun, setiap Minggu pukul 13.30.", ("Rp 250.000", "Rp 200.000/bulan"), "Edu Wisata", "edu-wisata.html#les", "anak"),
  ("Paket ulang tahun", "Pesta di kolam untuk 20 anak, sudah termasuk dekor, snack, dan MC.", "Mulai Rp 40.000/anak", "Edu Wisata", "ulang-tahun.html", "anak keluarga"),
  ("Tiket renang harian", "Kolam dewasa dan kolam anak, buka Sabtu sampai Kamis.", "Rp 20.000, dewasa dan anak", "Edu Wisata", "edu-wisata.html#tiket", "keluarga anak"),
  ("Kartu langganan 10x", "Bayar 8 kali, berenang 10 kali. Berlaku 3 bulan.", "Hemat 2 tiket", "Edu Wisata", "edu-wisata.html#tiket", "keluarga"),
@@ -315,7 +320,7 @@ def tile(i, t, desc, p, d, h, f):
     return (f'<a class="tile t-{kind}" data-for="{f}" href="{h}" style="--c:{TILE_COLOR.get(d, "#1E9DB0")}">'
             f'<span class="tpic">{pic}{tag}<span class="div">{E(d)}</span></span>'
             f'<span class="tbody"><h3>{E(t)}</h3><p>{E(desc)}</p>'
-            f'<span class="tfoot"><span class="price">{E(p)}</span><span class="more">Lihat {ARROW}</span></span></span></a>')
+            f'<span class="tfoot"><span class="price">{harga(p)}</span><span class="more">Lihat {ARROW}</span></span></span></a>')
 CHIPS = [("semua", "Semua"), ("anak", "Untuk anak"), ("keluarga", "Keluarga"), ("sekolah", "Sekolah"), ("komunitas", "Komunitas & kantor"), ("dewasa", "Dewasa"), ("rumah", "Rumah & usaha"), ("karier", "Karier")]
 
 b = head("Pilarmas Sukabumi", "Kolam renang, les renang, paket ulang tahun, les bahasa Inggris, internet, dan air minum dari Pilarmas Sukabumi.") + topbar("index.html")
@@ -399,7 +404,7 @@ b += f'''<section class="band" id="les" style="background:var(--water-3)"><div c
 b += "".join([
   card("Kelas coba", "Satu sesi percobaan dan tes level, supaya anak masuk kelas yang tepat.", "Rp 35.000", "Dipotong dari biaya bulan pertama kalau lanjut", tag="Mulai di sini", go="Daftar online", href="https://daftarlesrenang.pilarmas.online/"),
   card("Kelas Si Kecil", "Usia 3 sampai 5 tahun bersama orang tua. Belajar tidak takut air sambil bermain.", "Mulai Rp 250.000/bulan", "4 sampai 8 pertemuan", tag="Anak", go="Tanya jadwal", wa="les"),
-  card("Grup anak: Pemula, Dasar, Mahir", "Usia 5 sampai 12 tahun, 4 sampai 6 anak per pelatih, ada rapor kemajuan.", "Mulai Rp 250.000/bulan", "8 pertemuan", tag="Paling diminati", go="Tanya jadwal", wa="les", big=True, img="kolam-anak", alt="Anak-anak belajar di kolam anak Pilarmas"),
+  card("Grup anak: Pemula, Dasar, Mahir", "Mulai usia 6 tahun, 4 sampai 5 anak per pelatih, setiap Minggu pukul 13.30 selama 90 menit.", ("Rp 250.000", "Rp 200.000/bulan"), "4 pertemuan sebulan. Pendaftaran Rp 100.000 sekali", tag="Paling diminati", go="Tanya jadwal", wa="les", big=True, img="kolam-anak", alt="Anak-anak belajar di kolam anak Pilarmas"),
   card("Privat dan semi-privat", "Satu atau dua orang per pelatih, untuk anak atau dewasa yang ingin cepat bisa.", "Mulai Rp 400.000/bulan", "4 atau 8 pertemuan", tag="Anak & dewasa", go="Tanya jadwal", wa="les"),
   card("Dewasa pemula", "Untuk orang tua yang belum bisa berenang. Jadwal pagi di hari kerja.", "Mulai Rp 300.000/bulan", "8 pertemuan", tag="Dewasa", go="Tanya jadwal", wa="les"),
   card("Kelas khusus wanita", "Pelatih wanita dan jam khusus, nyaman untuk ibu-ibu dan muslimah.", "Mulai Rp 300.000/bulan", "8 pertemuan", tag="Dewasa", go="Tanya jadwal", wa="les"),
