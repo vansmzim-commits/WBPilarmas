@@ -151,7 +151,7 @@ def foot():
     <div><h2>Tanya langsung ke admin</h2><p>Pilih kebutuhan Anda. Tombol membuka WhatsApp admin divisi yang tepat.</p></div>
     <div class="wa-grid">{"".join(f'<a data-wa="{k}" href="#kontak">{I["wa"]}{E(t)}</a>' for k, t in btns)}</div>
     <nav aria-label="Semua halaman"><a href="index.html">Beranda</a><a href="fasilitas.html">Fasilitas</a>{"".join(f'<a href="{h}">{E(n)}</a>' for n, h, *_ in DIVS)}<a href="ulang-tahun.html">Paket ulang tahun</a></nav>
-    <small>Kolam Renang Pilar Mas, Baros, Kota Sukabumi, Jawa Barat 43161. Senin–Kamis 09.00–17.00, Sabtu–Minggu 08.00–17.00, Jumat libur. <a href="https://www.google.com/maps/search/?api=1&query=Kolam+Renang+Pilar+Mas&query_place_id=ChIJv0X-8mlHaC4R28F2sM2gNaU" style="color:#FFE29A">Buka di Google Maps</a>. Harga paket di situs ini masih draf dan dapat berubah.</small>
+    <small>Kolam Renang Pilar Mas, Baros, Kota Sukabumi, Jawa Barat 43161. Senin–Kamis 08.00–16.30, Sabtu–Minggu 08.00–16.30, Jumat libur. <a href="https://www.google.com/maps/search/?api=1&query=Kolam+Renang+Pilar+Mas&query_place_id=ChIJv0X-8mlHaC4R28F2sM2gNaU" style="color:#FFE29A">Buka di Google Maps</a>. Harga paket di situs ini masih draf dan dapat berubah.</small>
   </div>
 </footer>
 {LIGHTBOX}
@@ -366,7 +366,7 @@ b += f'''<section class="band pals-band" id="teman"><div class="wrap">
 </div></section>'''
 b += f'''<section class="band" id="lokasi"><div class="wrap visit">
   <div><h2>Mampir ke Pilarmas</h2><p class="lead">Udara Sukabumi yang sejuk, kolam yang bersih, dan tempat duduk teduh untuk orang tua.</p>
-  <dl><dt>Lokasi</dt><dd>Baros, Kota Sukabumi, Jawa Barat 43161</dd><dt>Senin–Kamis</dt><dd>09.00–17.00</dd><dt>Sabtu–Minggu</dt><dd>08.00–17.00</dd><dt>Jumat</dt><dd>Libur</dd><dt>Tiket</dt><dd>Rp 20.000, dewasa dan anak</dd><dt>Ulasan</dt><dd>4,5 dari 5 di Google, 373 ulasan</dd></dl>
+  <dl><dt>Lokasi</dt><dd>Baros, Kota Sukabumi, Jawa Barat 43161</dd><dt>Senin–Kamis</dt><dd>08.00–16.30</dd><dt>Sabtu–Minggu</dt><dd>08.00–16.30</dd><dt>Jumat</dt><dd>Libur</dd><dt>Tiket</dt><dd>Rp 20.000, dewasa dan anak</dd><dt>Ulasan</dt><dd>4,5 dari 5 di Google, 373 ulasan</dd></dl>
   <div class="cta"><a class="btn wa" href="https://www.google.com/maps/search/?api=1&query=Kolam+Renang+Pilar+Mas&query_place_id=ChIJv0X-8mlHaC4R28F2sM2gNaU">Buka di Google Maps</a><a class="btn ghost" data-wa="kolam" data-msg="Halo Pilarmas, hari ini buka jam berapa?" href="#kontak">Tanya jam buka</a></div></div>
   <figure class="map"><img src="assets/peta-pilarmas.webp" alt="Peta ilustrasi kawasan Pilarmas: kolam renang, gazebo, gedung, dan sawah di sekitarnya" width="669" height="909" loading="lazy"><figcaption>Peta ilustrasi kawasan Pilarmas</figcaption></figure>
 </div></section>
@@ -379,7 +379,7 @@ b = head("Edu Wisata Kolam Renang", "Tiket, les renang, paket ulang tahun, arisa
 b += pagehero("Edu Wisata Kolam Renang", "Edu Wisata Kolam Renang Pilarmas", "Datang untuk berenang bersama keluarga, ikut les renang, atau pesan tempat untuk ulang tahun, arisan, gathering, dan kunjungan sekolah.", f'<a class="btn brass" data-wa="kolam" href="#kontak">{I["wa"]}Tanya admin kolam</a><a class="btn ghost" href="#booking">Booking rombongan</a>', mascot="logo-pilarmas.webp")
 b += subnav([("Tiket", "tiket"), ("Fasilitas", "fasilitas"), ("Les renang", "les"), ("Ulang tahun", "ultah"), ("Arisan & keluarga", "arisan"), ("Komunitas & kantor", "komunitas"), ("Sekolah", "sekolah"), ("Musiman", "musiman"), ("Galeri", "kegiatan"), ("Tanya jawab", "faq")])
 b += section("tiket", "Tiket & langganan", "Untuk keluarga yang ingin berenang kapan saja.", [
-  card("Tiket harian", "Akses kolam dewasa dan kolam anak. Buka Senin–Kamis 09.00–17.00, Sabtu–Minggu 08.00–17.00. Jumat libur.", "Rp 20.000, dewasa dan anak", go="Tanya admin kolam", wa="kolam", img="kolam-perosotan", alt="Kolam anak Pilarmas dengan perosotan"),
+  card("Tiket harian", "Akses kolam dewasa dan kolam anak. Buka Senin–Kamis 08.00–16.30, Sabtu–Minggu 08.00–16.30. Jumat libur.", "Rp 20.000, dewasa dan anak", go="Tanya admin kolam", wa="kolam", img="kolam-perosotan", alt="Kolam anak Pilarmas dengan perosotan"),
   card("Kartu langganan 10x", "Bayar 8 kali, berenang 10 kali. Berlaku 3 bulan dan bisa dipakai bergantian dalam satu keluarga.", "Harga 8 tiket", tag="Paling hemat", go="Beli kartu langganan", wa="kolam"),
   card("Sewa kolam privat", "Kolam ditutup untuk umum selama 2 sampai 3 jam, khusus keluarga atau rombongan Anda, di luar jam ramai.", "Mulai Rp 1.500.000 per sesi", go="Cek tanggal", wa="acara", img="kolam-utama", alt="Kolam utama Pilarmas dengan gazebo biru"),
 ])
@@ -404,7 +404,7 @@ b += "".join([
   card("Dewasa pemula", "Untuk orang tua yang belum bisa berenang. Jadwal pagi di hari kerja.", "Mulai Rp 300.000/bulan", "8 pertemuan", tag="Dewasa", go="Tanya jadwal", wa="les"),
   card("Kelas khusus wanita", "Pelatih wanita dan jam khusus, nyaman untuk ibu-ibu dan muslimah.", "Mulai Rp 300.000/bulan", "8 pertemuan", tag="Dewasa", go="Tanya jadwal", wa="les"),
   card("Tim prestasi", "Latihan teknik empat gaya dan persiapan lomba untuk anak yang sudah mahir.", "Mulai Rp 400.000/bulan", tag="Lanjutan", go="Tanya seleksi", wa="les"),
-  card("Renang PJOK sekolah", "Kerja sama dengan SD dan SMP. Pelatih dan lifeguard dari kami, jadwal hari kerja.", "Mulai Rp 15.000/siswa per pertemuan", "Kontrak per semester", tag="Sekolah", go="Ajukan kerja sama", wa="les"),
+  card("Renang PJOK sekolah", "Kerja sama dengan SD dan SMP. Pelatih dari kami, jadwal hari kerja.", "Mulai Rp 15.000/siswa per pertemuan", "Kontrak per semester", tag="Sekolah", go="Ajukan kerja sama", wa="les"),
 ])
 b += "</div>" + perks(["Diskon untuk kakak-adik", "Bayar 3 bulan, gratis 1 sesi", "Sertifikat setiap naik level", "Rapor kemajuan untuk orang tua"]) + "</div></section>"
 b += promo("Daftar les renang secara online", "Isi formulir pendaftaran, lalu admin menghubungi Anda untuk tes level dan jadwal kelas.", "Buka formulir les renang", href="https://daftarlesrenang.pilarmas.online/")
@@ -413,7 +413,7 @@ b += section("ultah", "Paket ulang tahun anak", "Untuk 20 anak, sudah termasuk t
   card("Reguler", "Ditambah nasi box, kue 18 cm, dekor tema, goodie bag, dan gazebo. 2,5 jam.", "Rp 85.000/anak", tag="Paling laris", go="Lihat isi paket", href="ulang-tahun.html#paket", big=True),
   card("Premium", "Dekor tema penuh, kue karakter, badut atau MC profesional, dan foto 1 jam. 3 jam.", "Rp 150.000/anak", go="Lihat isi paket", href="ulang-tahun.html#paket"),
 ])
-b += section("arisan", "Arisan & kumpul keluarga", "Mama ngobrol dengan tenang, anak-anak berenang aman dengan lifeguard yang berjaga.", [
+b += section("arisan", "Arisan & kumpul keluarga", "Mama ngobrol dengan tenang, anak-anak berenang di kolam anak dengan pendampingan orang tua.", [
   card("Arisan santai", "Gazebo 3 jam di hari kerja, pukul 09.00 sampai 13.00. Teh, kopi, snack, nasi box, dan anak boleh berenang.", "Rp 45.000/orang", "Minimal 15 orang", tag="Hari kerja", go="Booking online", href=BOOK_KOMUNITAS, img="saung", alt="Deretan saung di area Pilarmas"),
   card("Arisan plus senam air", "Arisan santai ditambah 30 menit senam air dipandu instruktur.", "Rp 65.000/orang", "Minimal 15 orang", go="Booking online", href=BOOK_KOMUNITAS),
   card("Kumpul keluarga besar dan reuni", "Area semi-privat 4 jam, tiket renang, prasmanan, dan sound sederhana.", "Mulai Rp 75.000/orang", "Minimal 25 orang", go="Booking online", href=BOOK_KOMUNITAS),
@@ -447,9 +447,9 @@ b += kegiatan("kegiatan", "Galeri kegiatan", "Kunjungan sekolah, acara komunitas
   ("g-lomba-gathering", "Lomba saat gathering", "Juli 2025", "Peserta gathering berkaos biru mengikuti lomba di halaman", "tall"),
 ], "kolam", alt=True)
 b += faq("Tanya jawab", [
-  ("Kolam buka jam berapa?", "Senin sampai Kamis pukul 09.00–17.00, Sabtu dan Minggu pukul 08.00–17.00. Hari Jumat kolam libur. Saat libur panjang, cek dulu ke admin."),
+  ("Kolam buka jam berapa?", "Senin sampai Kamis pukul 08.00–16.30, Sabtu dan Minggu pukul 08.00–16.30. Hari Jumat kolam libur. Saat libur panjang, cek dulu ke admin."),
   ("Di mana lokasinya?", "Kolam Renang Pilar Mas ada di Baros, Kota Sukabumi, Jawa Barat 43161. Cari \"Kolam Renang Pilar Mas\" di Google Maps."),
-  ("Apakah ada kolam khusus anak?", "Ada. Kolam anak terpisah dari kolam dewasa, dan lifeguard berjaga selama jam buka."),
+  ("Apakah ada kolam khusus anak?", "Ada. Kolam anak terpisah dari kolam dewasa. Anak berenang dengan pendampingan orang tua."),
   ("Apakah anak harus didampingi?", "Ya. Anak yang berenang tetap wajib didampingi orang tua atau pendamping dewasa."),
   ("Bagaimana cara memesan tempat untuk acara?", "Isi formulir booking online di halaman ini, atau kirim tanggal, jenis acara, dan jumlah peserta ke admin. Tanggal dikunci setelah DP 50%."),
 ])
@@ -460,14 +460,14 @@ write("edu-wisata.html", b)
 b = head("Fasilitas Pilarmas", "Fasilitas Pilarmas Sukabumi: kolam dewasa dan anak, taman bermain, Pilarmas Cafeteria dan live musik, saung dan gazebo, GOR badminton, kebun anggur edukasi, dan parkir.", extra=KONEKTOR) + topbar("fasilitas.html")
 b += pagehero("Edu Wisata / Fasilitas", "Fasilitas di Pilarmas", "Kolam renang berlatar gunung, taman bermain anak, kafe dengan live musik, saung untuk rombongan, GOR badminton, sampai kebun anggur edukasi. Semuanya di satu kawasan di Baros, Sukabumi.", f'<a class="btn brass" data-wa="kolam" data-msg="Halo admin Pilarmas, saya mau tanya fasilitas di Pilarmas." href="#kontak">{I["wa"]}Tanya admin kolam</a><a class="btn ghost" href="#lokasi">Lihat lokasi</a>', mascot="logo-pilarmas.webp")
 b += subnav([("Kolam", "kolam"), ("Taman bermain", "taman"), ("Kuliner", "kuliner"), ("Saung & acara", "saung"), ("Olahraga & edukasi", "olahraga"), ("Galeri", "galeri"), ("Lokasi", "lokasi")])
-SEKILAS = [("Kolam utama", "kolam"), ("Kolam anak & perosotan", "kolam"), ("Lifeguard", "kolam"), ("Taman bermain anak", "taman"), ("Spot foto", "taman"), ("Taman & kolam ikan", "taman"), ("Pilarmas Cafeteria", "kuliner"), ("Live musik", "kuliner"), ("Raja Coffee", "kuliner"), ("Saung taman pinus", "saung"), ("Saung bambu", "saung"), ("Pendopo", "saung"), ("Gazebo", "saung"), ("Area acara beratap", "saung"), ("GOR badminton", "olahraga"), ("Kebun anggur edukasi", "olahraga"), ("Area manasik", "olahraga"), ("Ruang praktik GHS", "olahraga"), ("Parkir mobil & motor", "lokasi")]
+SEKILAS = [("Kolam utama", "kolam"), ("Kolam anak & perosotan", "kolam"), ("Pelatih renang", "kolam"), ("Taman bermain anak", "taman"), ("Spot foto", "taman"), ("Taman & kolam ikan", "taman"), ("Pilarmas Cafeteria", "kuliner"), ("Live musik", "kuliner"), ("Raja Coffee", "kuliner"), ("Saung taman pinus", "saung"), ("Saung bambu", "saung"), ("Pendopo Laguna", "saung"), ("Gazebo", "saung"), ("Area acara beratap", "saung"), ("GOR badminton", "olahraga"), ("Kebun anggur edukasi", "olahraga"), ("Area manasik", "olahraga"), ("Ruang praktik GHS", "olahraga"), ("Parkir mobil & motor", "lokasi")]
 b += f'''<section class="band"><div class="wrap"><div class="sec-head"><h2>Sekilas semua fasilitas</h2><p class="lead">{len(SEKILAS)} fasilitas dalam satu kawasan. Ketuk untuk langsung ke bagiannya.</p></div>
 <ul class="facts">{"".join(f'<li><a href="#{a}" style="color:inherit;text-decoration:none">{E(t)}</a></li>' for t, a in SEKILAS)}</ul></div></section>'''
-b += section("kolam", "Kolam renang", "Kolam dewasa dan kolam anak dengan pemandangan pegunungan Sukabumi, dijaga lifeguard selama jam buka.", [
+b += section("kolam", "Kolam renang", "Kolam dewasa dan kolam anak dengan pemandangan pegunungan Sukabumi.", [
   card("Kolam utama", "Kolam besar berair jernih dengan latar pegunungan, dikelilingi taman, meja teduh, dan gazebo di pinggir kolam.", "Tiket Rp 20.000, dewasa dan anak", img="kolam-gunung", alt="Kolam utama Pilarmas dengan pegunungan di belakangnya", go="Lihat tiket", href="edu-wisata.html#tiket", big=True),
   card("Kolam anak dan perosotan", "Kolam dangkal dengan perosotan dan air mancur, tempat anak bermain dan belajar renang.", img="kolam-perosotan", alt="Kolam anak Pilarmas dengan perosotan", go="Lihat les renang", href="edu-wisata.html#les"),
   card("Suasana kolam", "Kolam ramai tapi tetap nyaman, dengan meja dan kursi untuk orang tua di tepi kolam.", img="kolam-utama", alt="Anak-anak berenang di kolam utama Pilarmas", go="Sewa kolam privat", href="edu-wisata.html#tiket"),
-  card("Lifeguard dan pelatih", "Lifeguard berjaga selama kolam buka. Pelatih renang tersedia untuk les anak, dewasa, dan kelas khusus wanita.", go="Tanya admin kolam", wa="kolam", msg="Halo admin Pilarmas, saya mau tanya soal lifeguard dan pelatih renang."),
+  card("Pelatih renang", "Pelatih renang tersedia untuk les anak, dewasa, dan kelas khusus wanita. Anak berenang dengan pendampingan orang tua.", go="Tanya admin kolam", wa="kolam", msg="Halo admin Pilarmas, saya mau tanya soal pelatih renang."),
 ])
 b += section("taman", "Taman & area bermain anak", "Setelah berenang, anak masih bisa bermain dan keluarga bisa berfoto.", [
   card("Taman bermain anak", "Area bermain dengan wahana anak, rumput hijau, dan tempat duduk unik dari batang pohon.", img="taman-bermain", alt="Taman bermain anak Pilarmas dengan tulisan LOVE dan wahana anak", go="Tanya admin kolam", wa="kolam", msg="Halo admin Pilarmas, saya mau tanya taman bermain anak.", big=True),
@@ -482,7 +482,7 @@ b += section("kuliner", "Kuliner & bersantai", "Tidak perlu keluar kawasan untuk
 b += section("saung", "Saung, gazebo & area acara", "Tempat duduk teduh untuk keluarga, arisan, ulang tahun, dan rombongan.", [
   card("Saung di taman pinus", "Deretan saung di bawah pohon pinus, cocok untuk keluarga yang menunggu anak berenang.", img="taman-pinus", alt="Deretan saung Pilarmas di bawah pohon pinus", go="Booking rombongan", href=BOOK_KOMUNITAS, big=True),
   card("Saung bambu", "Saung lantai kayu dengan mural, untuk arisan, pengajian kecil, dan acara keluarga.", img="saung-bambu-2", alt="Saung Bambu Pilarmas dengan lantai kayu dan mural", go="Tanya admin acara", wa="acara", msg="Halo admin Pilarmas, saya mau tanya sewa Saung bambu."),
-  card("Pendopo", "Pendopo beratap dengan lantai kayu, untuk kegiatan rombongan dan komunitas.", img="pendopo", alt="Pendopo kayu di area Pilarmas", go="Tanya admin acara", wa="acara", msg="Halo admin Pilarmas, saya mau tanya sewa pendopo."),
+  card("Pendopo Laguna", "Pendopo beratap dengan lantai kayu, untuk kegiatan rombongan dan komunitas.", img="pendopo", alt="Pendopo kayu di area Pilarmas", go="Tanya admin acara", wa="acara", msg="Halo admin Pilarmas, saya mau tanya sewa Pendopo Laguna."),
   card("Area beratap dekat kolam", "Area terbuka beratap untuk acara, lomba, dan family gathering.", img="area-acara", alt="Area beratap dengan lantai kayu di dekat kolam Pilarmas", go="Minta penawaran", wa="acara", msg="Halo admin Pilarmas, saya mau tanya area untuk acara."),
   card("Gazebo keluarga", "Gazebo untuk paket ulang tahun Reguler dan arisan santai di hari kerja. Tersedia juga meja, tenda, dan sound sederhana untuk acara.", go="Lihat paket ulang tahun", href="ulang-tahun.html"),
 ], alt=True)
@@ -504,7 +504,7 @@ b += kegiatan("galeri", "Galeri fasilitas", "Foto asli dari kawasan Pilarmas. Ke
 ], "kolam", alt=True)
 b += f'''<section class="band" id="lokasi"><div class="wrap visit">
   <div><h2>Lokasi & jam buka</h2><p class="lead">Udara Sukabumi yang sejuk, kolam yang bersih, dan tempat duduk teduh untuk orang tua. Parkir mobil dan motor tersedia di dalam kawasan.</p>
-  <dl><dt>Lokasi</dt><dd>Baros, Kota Sukabumi, Jawa Barat 43161</dd><dt>Senin–Kamis</dt><dd>09.00–17.00</dd><dt>Sabtu–Minggu</dt><dd>08.00–17.00</dd><dt>Jumat</dt><dd>Libur</dd><dt>Tiket</dt><dd>Rp 20.000, dewasa dan anak</dd></dl>
+  <dl><dt>Lokasi</dt><dd>Baros, Kota Sukabumi, Jawa Barat 43161</dd><dt>Senin–Kamis</dt><dd>08.00–16.30</dd><dt>Sabtu–Minggu</dt><dd>08.00–16.30</dd><dt>Jumat</dt><dd>Libur</dd><dt>Tiket</dt><dd>Rp 20.000, dewasa dan anak</dd></dl>
   <div class="cta"><a class="btn wa" href="https://www.google.com/maps/search/?api=1&query=Kolam+Renang+Pilar+Mas&query_place_id=ChIJv0X-8mlHaC4R28F2sM2gNaU">Buka di Google Maps</a><a class="btn ghost" href="{BOOKING}">Booking rombongan</a></div></div>
   <figure class="map"><img src="assets/peta-pilarmas.webp" alt="Peta ilustrasi kawasan Pilarmas: kolam renang, gazebo, gedung, dan sawah di sekitarnya" width="669" height="909" loading="lazy"><figcaption>Peta ilustrasi kawasan Pilarmas</figcaption></figure>
 </div></section>'''
@@ -514,7 +514,7 @@ write("fasilitas.html", b)
 # ======================= ULANG TAHUN =======================
 PK = [("hemat", "Hemat", 40000, 50000, "Pesta simpel, boleh bawa kue sendiri", "Senin sampai Kamis, 2 jam", ["Tiket renang anak", "Area pesta di pinggir kolam", "Snack box: roti 2 pcs dan air mineral", "Balon dan backdrop Happy Birthday", "MC dan games air oleh pelatih kami", "Topi ulang tahun dan undangan digital", "Hadiah untuk yang berulang tahun"], False),
       ("reguler", "Reguler", 85000, 95000, "Paling lengkap untuk harganya", "Sabtu sampai Kamis, 2,5 jam", ["Semua isi paket Hemat", "Gazebo atau area semi-privat", "Nasi box anak: ayam, nasi, minum", "Kue ulang tahun 18 cm", "Dekor tema pilihan", "Goodie bag untuk setiap anak", "Gratis 2 pendamping"], True),
-      ("premium", "Premium", 150000, 150000, "Semua kami urus", "Sabtu sampai Kamis, harga sama, 3 jam", ["Semua isi paket Reguler", "Dekor tema penuh dengan arch balon", "Kue karakter atau 2 tingkat", "Badut atau MC profesional", "Es krim dan goodie bag premium", "Dokumentasi foto 1 jam", "Lifeguard khusus rombongan", "Gratis 5 pendamping"], False)]
+      ("premium", "Premium", 150000, 150000, "Semua kami urus", "Sabtu sampai Kamis, harga sama, 3 jam", ["Semua isi paket Reguler", "Dekor tema penuh dengan arch balon", "Kue karakter atau 2 tingkat", "Badut atau MC profesional", "Es krim dan goodie bag premium", "Dokumentasi foto 1 jam", "Gratis 5 pendamping"], False)]
 AD = [("Kue ulang tahun 18 cm", 185000, "acara"), ("Kue karakter atau 2 tingkat", 325000, "acara"), ("Nasi box anak", 22000, "anak"), ("Goodie bag", 10000, "anak"), ("Es krim cup", 7500, "anak"), ("Badut atau MC profesional", 425000, "acara"), ("Dekor tema penuh", 350000, "acara"), ("Dokumentasi foto 1 jam", 250000, "acara"), ("Photobooth dan cetak foto", 450000, "acara"), ("Tambahan waktu 1 jam", 150000, "acara")]
 rp = lambda n: "Rp " + f"{n:,}".replace(",", ".")
 b = head("Paket ulang tahun Pilarmas", "Paket ulang tahun anak di kolam renang Pilarmas Sukabumi untuk 20 anak, mulai Rp 40.000 per anak.") + topbar("ulang-tahun.html")
@@ -552,7 +552,7 @@ b += f'''</div>
 <div style="overflow-x:auto"><table class="addon"><thead><tr><th>Tambahan</th><th>Harga</th></tr></thead><tbody>{"".join(f"<tr><td>{E(n)}</td><td>{rp(p)}{'/anak' if per == 'anak' else ''}</td></tr>" for n, p, per in AD)}<tr><td>Nasi box pendamping dewasa</td><td>Rp 27.000/orang</td></tr></tbody></table></div>
 </div></section>
 <section class="band" id="syarat"><div class="wrap terms">
-<div><h2 style="margin-bottom:16px">Syarat & ketentuan</h2><ul><li>Minimal 20 anak per acara.</li><li>Pesan paling lambat 5 hari sebelumnya, Premium 7 hari, dengan DP 50%.</li><li>Paket Hemat hanya Senin sampai Kamis. Hari Jumat kolam libur.</li><li>Akhir pekan dan libur nasional: Hemat dan Reguler tambah Rp 10.000 per anak.</li><li>Pendamping di luar kuota gratis membayar tiket biasa.</li><li>Makanan dari luar tidak diperbolehkan, kecuali kue ulang tahun.</li><li>Anak berenang dengan didampingi orang tua. Lifeguard kami berjaga selama acara.</li></ul></div>
+<div><h2 style="margin-bottom:16px">Syarat & ketentuan</h2><ul><li>Minimal 20 anak per acara.</li><li>Pesan paling lambat 5 hari sebelumnya, Premium 7 hari, dengan DP 50%.</li><li>Paket Hemat hanya Senin sampai Kamis. Hari Jumat kolam libur.</li><li>Akhir pekan dan libur nasional: Hemat dan Reguler tambah Rp 10.000 per anak.</li><li>Pendamping di luar kuota gratis membayar tiket biasa.</li><li>Makanan dari luar tidak diperbolehkan, kecuali kue ulang tahun.</li><li>Anak berenang dengan didampingi orang tua.</li></ul></div>
 <div class="faq" id="faq"><h2 style="margin-bottom:6px">Tanya jawab</h2>
 <details><summary>Boleh bawa kue sendiri?{I["plus"]}</summary><p class="ans">Boleh, di semua paket, tanpa biaya tambahan.</p></details>
 <details><summary>Kalau hujan bagaimana?{I["plus"]}</summary><p class="ans">Acara dipindah ke area teduh. Jadwal ulang bisa dibicarakan dengan admin.</p></details>
