@@ -14,6 +14,9 @@ BOOKING = "https://n8n.pilarmas.online/webhook/form/booking"
 DAFTAR_HDJ = "https://n8n.pilarmas.online/webhook/form/hdjunior"  # formulir pendaftaran Kelas BIMBA HD Junior (n8n → sistem HD Junior)
 BOOK_SEKOLAH, BOOK_KOMUNITAS, BOOK_ULTAH = BOOKING + "?jenis=sekolah", BOOKING + "?jenis=komunitas", BOOKING + "?jenis=ultah"
 
+# Game "Jelajah Kawasan Pilar Mas". Website hanya memasang iklan dan tautan; game tetap berjalan di alamat ini.
+GAME = "https://vansmzim-commits.github.io/jelajah-kawasan-pilar-mas/"
+
 # Kode pelacakan Konektor (dipasang di halaman Edu Wisata).
 KONEKTOR = """<!-- Konektor Tracking Code -->
 <script>
@@ -139,6 +142,7 @@ def topbar(active):
   <a class="item" href="fasilitas.html" style="--i:1">Fasilitas</a>
   {drawer_items}
   <a class="item" href="ulang-tahun.html" style="--i:7">Paket ulang tahun</a>
+  <a class="item" href="{GAME}" target="_blank" rel="noopener" style="--i:8">Game Pilar Mas</a>
   <a class="btn brass" data-wa="{wk}" data-msg="{E(wm)}" href="#kontak">{I["wa"]}{E(wlabel if wk != "kolam" else "Chat admin Pilarmas")}</a>
 </div>'''
 
@@ -150,7 +154,7 @@ def foot():
   <div class="wrap">
     <div><h2>Tanya langsung ke admin</h2><p>Pilih kebutuhan Anda. Tombol membuka WhatsApp admin divisi yang tepat.</p></div>
     <div class="wa-grid">{"".join(f'<a data-wa="{k}" href="#kontak">{I["wa"]}{E(t)}</a>' for k, t in btns)}</div>
-    <nav aria-label="Semua halaman"><a href="index.html">Beranda</a><a href="fasilitas.html">Fasilitas</a>{"".join(f'<a href="{h}">{E(n)}</a>' for n, h, *_ in DIVS)}<a href="ulang-tahun.html">Paket ulang tahun</a></nav>
+    <nav aria-label="Semua halaman"><a href="index.html">Beranda</a><a href="fasilitas.html">Fasilitas</a>{"".join(f'<a href="{h}">{E(n)}</a>' for n, h, *_ in DIVS)}<a href="ulang-tahun.html">Paket ulang tahun</a><a href="{GAME}" target="_blank" rel="noopener">Game Pilar Mas</a></nav>
     <small>Kolam Renang Pilar Mas, Baros, Kota Sukabumi, Jawa Barat 43161. Senin–Kamis 08.00–16.30, Sabtu–Minggu 08.00–16.30, Jumat libur. <a href="https://www.google.com/maps/search/?api=1&query=Kolam+Renang+Pilar+Mas&query_place_id=ChIJv0X-8mlHaC4R28F2sM2gNaU" style="color:#FFE29A">Buka di Google Maps</a>. Harga paket di situs ini masih draf dan dapat berubah.</small>
   </div>
 </footer>
@@ -342,6 +346,12 @@ b += f'''<main id="isi">
   <div class="chips" role="group" aria-label="Saring program">{"".join(f'<button class="chip" data-f="{k}" aria-pressed="false">{E(t)}</button>' for k, t in CHIPS)}</div>
   <p class="count" id="count" aria-live="polite"></p>
   <div class="grid">{"".join(tile(i, *x) for i, x in enumerate(TILES))}</div>
+</div></section>
+<section class="game-ad" id="game"><div class="wrap">
+  <img src="assets/game-pilarmas.webp" alt="Tampilan game: pemain dan Mochi si kucing di alun-alun Kota Petualang" width="960" height="540" loading="lazy">
+  <div><h2>Jelajahi Pilar Mas lewat game 3D</h2><p>Keliling kawasan, jalankan misi tiap divisi, dan lawan monster sampah bersama Mochi si kucing. Gratis, langsung main di browser HP atau komputer.</p>
+  <a class="btn brass" href="{GAME}" target="_blank" rel="noopener">Main sekarang</a>
+  <p class="game-note">Paling enak dengan HP posisi mendatar dan WiFi. Dampingi anak saat bermain online.</p></div>
 </div></section>
 <section class="band" style="background:var(--water-3)"><div class="wrap">
   <div class="sec-head"><h2>Lima divisi, satu keluarga Pilarmas</h2><p class="lead">Setiap divisi punya halaman sendiri berisi semua programnya.</p></div>
