@@ -187,7 +187,7 @@ def harga(p):
     return E(p)
 
 def card(title, desc, price=None, note=None, tag=None, go=None, href=None, wa=None, msg=None, big=False, bullets=None, img=None, alt=""):
-    out = f'<article class="card{" big" if big else ""}{" has-ph" if img else ""}">'
+    out = f'<article class="card{" big" if big else ""}{" has-ph" if img else ""}{" tanya" if price == "Tanya admin" else ""}">'
     if img: out += f'<img class="ph" src="assets/foto-{img}.webp" alt="{E(alt)}" loading="lazy" width="1200" height="900">'
     if tag: out += f'<span class="tag">{E(tag)}</span>'
     out += f'<h3>{E(title)}</h3><p>{E(desc)}</p>'
