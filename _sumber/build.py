@@ -316,8 +316,7 @@ def tile(i, t, desc, p, d, h, f):
     if kind == "f":
         pic = f'<img src="assets/foto-{key}.webp" alt="" loading="lazy">'
     elif kind == "c":
-        pic = (f'<img class="tchar" src="assets/anim-{key}.webp" data-still="assets/char-{key}.webp" alt="" loading="lazy">' if key in ANIM
-               else f'<img class="tchar" src="assets/char-{key}.webp" alt="" loading="lazy">')
+        pic = f'<img class="tchar" src="assets/char-{key}.webp" alt="" loading="lazy">'
     else:
         pic = f'<img class="tlogo" src="assets/logo-{key}.webp" alt="" loading="lazy">'
     tag = f'<span class="ttag">{E(TILE_TAG[i])}</span>' if i in TILE_TAG else ""
@@ -325,33 +324,40 @@ def tile(i, t, desc, p, d, h, f):
             f'<span class="tpic">{pic}{tag}<span class="div">{E(d)}</span></span>'
             f'<span class="tbody"><h3>{E(t)}</h3><p>{E(desc)}</p>'
             f'<span class="tfoot"><span class="price">{harga(p)}</span><span class="more">Lihat {ARROW}</span></span></span></a>')
+PILIH = [("Berenang bersama keluarga", "Tiket Rp 20.000", "edu-wisata.html#tiket", "foto-kolam-utama"),
+         ("Les renang", "Rp 200.000 per bulan", "edu-wisata.html#les", "foto-kolam-anak"),
+         ("Pesta ulang tahun", "Mulai Rp 40.000 per anak", "ulang-tahun.html", "foto-kolam-perosotan"),
+         ("Rombongan sekolah", "Rp 10.000 per siswa, Senin–Kamis", "edu-wisata.html#sekolah", "foto-edu-trip")]
 CHIPS = [("semua", "Semua"), ("anak", "Untuk anak"), ("keluarga", "Keluarga"), ("sekolah", "Sekolah"), ("komunitas", "Komunitas & kantor"), ("dewasa", "Dewasa"), ("rumah", "Rumah & usaha"), ("karier", "Karier")]
 
-b = head("Pilarmas Sukabumi", "Kolam renang, les renang, paket ulang tahun, les bahasa Inggris, internet, dan air minum dari Pilarmas Sukabumi.") + topbar("index.html")
+b = head("Pilarmas Sukabumi", "Kolam renang, les renang, paket ulang tahun, les bahasa Inggris, internet, dan air minum dari Pilarmas Sukabumi.") .replace("<body>", '<body class="home">') + topbar("index.html")
 b += f'''<main id="isi">
-<section class="hero"><div class="wrap">
-  <div class="text">
-    <h1>Hari ini mau berenang, belajar, atau merayakan sesuatu?</h1>
-    <p class="lead">Pilarmas adalah tempat wisata air dan keluarga usaha di Sukabumi: kolam renang, les renang dan bahasa Inggris, sampai internet dan air minum untuk rumah Anda.</p>
-    <div class="cta"><a class="btn wa" href="#cari">Cari program</a><a class="btn ghost" href="ulang-tahun.html">Lihat paket ulang tahun</a></div>
-    <ul class="facts"><li>Rating 4,5 di Google</li><li>Jumat libur</li><li>Tiket Rp 20.000</li><li>Kolam anak dan dewasa</li></ul>
-  </div>
-  <div class="scene mascot">{char("monpil", "hero-char")}<span class="splash" aria-hidden="true"></span><img src="assets/logo-pilarmas.webp" alt="Logo Pilarmas Kolam Renang Keluarga: pulau dengan pohon kelapa dan hammock di tengah air" width="1100" height="568"></div>
+<section class="hero2">
+  <img class="h2-foto" src="assets/foto-kolam-gunung.webp" alt="Kolam utama Pilarmas dengan pegunungan Sukabumi di belakangnya" width="960" height="720" fetchpriority="high">
+  <div class="h2-air"><svg viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 30c160-34 300-30 470-6s300 26 480 0 330-24 490 4v32H0z"/></svg>
+  <div class="wrap">
+    <h1>Berenang sambil memandang gunung di Sukabumi</h1>
+    <p class="lead">Kolam dewasa, kolam anak dengan perosotan, saung, dan kafe dalam satu kawasan di Baros.</p>
+    <div class="cta"><a class="btn h2-utama" href="edu-wisata.html#tiket">Lihat tiket masuk</a><a class="btn h2-wa" data-wa="kolam" data-msg="Halo admin Pilarmas, saya mau tanya soal berenang." href="#kontak">{I["wa"]}Tanya admin</a></div>
+    <dl class="karcis"><div><dt>Tiket masuk</dt><dd>Rp 20.000</dd></div><div><dt id="bukaHari">Sabtu sampai Kamis</dt><dd id="bukaJam">08.00–16.30</dd></div><div><dt>Nilai di Google</dt><dd>4,5 dari 5</dd></div></dl>
+  </div></div>
+</section>
+<section class="band pilih"><div class="wrap">
+  <h2>Mau ke Pilarmas untuk apa?</h2>
+  <div class="pilih-grid">{"".join(f'<a href="{h}"><img src="assets/{im}.webp" alt="" loading="lazy" width="1200" height="900"><span><b>{E(t)}</b>{E(d)}</span></a>' for t, d, h, im in PILIH)}</div>
 </div></section>
-<div class="rope"></div>
+<section class="game-ad" id="game"><div class="ga-in">
+  <img src="assets/game-poster.webp" alt="Poster game Pilar Mas: lima petualang cilik berlari bersama Dodo si dinosaurus, anak kucing, dan anak anjing, dengan Raja Naga Bara di belakang mereka" width="1080" height="1188" loading="lazy">
+  <div class="ga-teks"><h2>Ayo bertualang di Pilar Mas!</h2><p>Jelajahi kawasan Pilar Mas dalam game 3D, selesaikan misinya, lalu hadapi Raja Naga Bara. Gratis, langsung main di browser.</p>
+  <a class="btn ga-main" href="{GAME}" target="_blank" rel="noopener">Main sekarang</a>
+  <p class="game-note">Putar HP mendatar dan pakai WiFi. Dampingi anak saat bermain online.</p></div>
+</div></section>
 <section class="band finder" id="cari"><div class="wrap">
-  <h2>Program untuk siapa?</h2>
-  <p class="lead">Pilih yang paling pas. Daftar di bawah langsung menyesuaikan.</p>
-  <div class="guide">{char("bae", "", True, "guideChar")}<p class="bubble" aria-live="polite"><b id="guideName">Bae</b><span id="bubble">Halo, aku Bae! Pilih untuk siapa programnya, nanti teman-temanku yang menunjukkan.</span></p></div>
+  <h2>Cari program yang pas</h2>
   <div class="chips" role="group" aria-label="Saring program">{"".join(f'<button class="chip" data-f="{k}" aria-pressed="false">{E(t)}</button>' for k, t in CHIPS)}</div>
   <p class="count" id="count" aria-live="polite"></p>
   <div class="grid">{"".join(tile(i, *x) for i, x in enumerate(TILES))}</div>
-</div></section>
-<section class="game-ad" id="game"><div class="wrap">
-  <img src="assets/game-pilarmas.webp" alt="Tampilan game: pemain dan Mochi si kucing di alun-alun Kota Petualang" width="960" height="540" loading="lazy">
-  <div><h2>Jelajahi Pilar Mas lewat game 3D</h2><p>Keliling kawasan, jalankan misi tiap divisi, dan lawan monster sampah bersama Mochi si kucing. Gratis, langsung main di browser HP atau komputer.</p>
-  <a class="btn brass" href="{GAME}" target="_blank" rel="noopener">Main sekarang</a>
-  <p class="game-note">Paling enak dengan HP posisi mendatar dan WiFi. Dampingi anak saat bermain online.</p></div>
+  <button class="btn ghost semua-btn" id="semuaBtn" type="button" hidden>Tampilkan semua program</button>
 </div></section>
 <section class="band" style="background:var(--water-3)"><div class="wrap">
   <div class="sec-head"><h2>Lima divisi, satu keluarga Pilarmas</h2><p class="lead">Setiap divisi punya halaman sendiri berisi semua programnya.</p></div>
@@ -363,21 +369,20 @@ for i, (n, href, c, d, progs) in enumerate(DIVS):
     lgh = f'<img class="div-logo" src="assets/{lg}" alt="Logo {E(n)}" loading="lazy">' if lg else ""
     b += f'''<article class="div-row{feat}"><div class="head">{lgh}<span class="badge" style="justify-self:start">{badge}</span><h3 style="font-size:28px">{E(n)}</h3><p>{E(d)}</p><a class="btn {'brass' if i == 0 else 'wa'}" style="justify-self:start" href="{href}">Buka halaman {E(n.split(' Kolam')[0])}</a></div><ul>{"".join(f'<li><a href="{h}">{E(t)}</a></li>' for t, h in progs)}</ul></article>'''
 b += '''</div></div></section>'''
-b += promo("Ulang tahun si kecil di kolam renang", "Tiga paket untuk 20 anak, mulai Rp 40.000 per anak. Hitung sendiri biayanya dan kirim langsung ke admin.", "Hitung biaya pesta", href="ulang-tahun.html#hitung")
 b += f'''<section class="band" id="suasana" style="background:var(--water-3)"><div class="wrap">
-  <div class="sec-head"><h2>Suasana di Pilarmas</h2><p class="lead">Foto asli dari kolam, saung, dan kegiatan yang pernah berlangsung di sini.</p></div>
+  <div class="sec-head"><h2>Suasana di Pilarmas</h2></div>
   <div class="gallery">
-    <figure class="g-big"><img src="assets/foto-kolam-perosotan.webp" alt="Anak-anak bermain perosotan di kolam anak" loading="lazy"><figcaption>Kolam anak</figcaption></figure>
-    <figure><img src="assets/foto-kolam-utama.webp" alt="Kolam utama Pilarmas" loading="lazy"><figcaption>Kolam utama</figcaption></figure>
-    <figure><img src="assets/foto-saung.webp" alt="Saung Pilarmas" loading="lazy"><figcaption>Saung keluarga</figcaption></figure>
+    <figure class="g-big"><img src="assets/foto-taman-bermain.webp" alt="Taman dengan tulisan LOVE dan meja batang pohon" loading="lazy"><figcaption>Taman bermain</figcaption></figure>
+    <figure><img src="assets/foto-cafeteria-malam.webp" alt="Pilarmas Cafeteria dengan lampu hias di pohon" loading="lazy"><figcaption>Pilarmas Cafeteria</figcaption></figure>
+    <figure><img src="assets/foto-taman-pinus.webp" alt="Saung di bawah pohon pinus" loading="lazy"><figcaption>Saung pinus</figcaption></figure>
+    <figure><img src="assets/foto-gor.webp" alt="Lapangan badminton dalam ruangan" loading="lazy"><figcaption>GOR badminton</figcaption></figure>
     <figure><img src="assets/foto-manasik.webp" alt="Acara manasik rombongan sekolah" loading="lazy"><figcaption>Manasik sekolah</figcaption></figure>
-    <figure><img src="assets/foto-edu-trip.webp" alt="Kunjungan TK ke kebun anggur" loading="lazy"><figcaption>Edu Trip ke kebun anggur</figcaption></figure>
   </div>
   <div class="cta" style="margin-top:20px"><a class="btn brass" href="fasilitas.html">Lihat semua fasilitas</a></div>
 </div></section>'''
 b += f'''<section class="band pals-band" id="teman"><div class="wrap">
   <div class="sec-head"><h2>Kenalan dengan teman-teman Pilarmas</h2><p class="lead">Mereka yang menyambut Anda di kolam. Ketuk salah satu untuk menyapa.</p></div>
-  <div class="pals">{"".join(f'<button class="pal" data-hi="{E(v)}">{char(k, "", False)}<span>{E(v)}</span></button>' for k, v in CHARS.items())}</div>
+  <div class="pals">{"".join(f'<button class="pal" data-hi="{E(v)}"><img class="char" src="assets/char-{k}.webp" alt="" width="{CSZ[k][0]}" height="{CSZ[k][1]}" loading="lazy"><span>{E(v)}</span></button>' for k, v in CHARS.items())}</div>
 </div></section>'''
 b += f'''<section class="band" id="lokasi"><div class="wrap visit">
   <div><h2>Mampir ke Pilarmas</h2><p class="lead">Udara Sukabumi yang sejuk, kolam yang bersih, dan tempat duduk teduh untuk orang tua.</p>
