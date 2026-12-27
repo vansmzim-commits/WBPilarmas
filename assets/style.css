@@ -523,3 +523,38 @@ ol.steps{padding:0;margin:0}
 .h2-air .wrap{padding-block:84px;gap:22px}.h2-air .wrap>*{max-width:min(500px,38vw)}.hero2 h1{font-size:clamp(36px,4vw,54px)}
 }
 @media (max-width:600px){.home .music{left:auto;right:max(14px,env(safe-area-inset-right))}}
+/* Kartu program bergambar */
+.cards{gap:20px;align-items:stretch}
+.card{border-radius:22px;border-color:transparent;box-shadow:0 1px 2px rgba(21,40,74,.08),0 14px 30px -18px rgba(21,40,74,.35);position:relative;overflow:hidden}
+.card h3{font-size:22px;line-height:1.18}
+.card .ph{border-radius:0;aspect-ratio:3/2;margin-bottom:6px}
+.card.has-ph .tag{position:absolute;left:14px;top:14px;background:#fff;color:var(--navy);box-shadow:0 2px 8px rgba(21,40,74,.22)}
+.card.big.has-ph .tag{background:var(--sun)}
+.card .price{font-size:20px;font-family:var(--head)}
+.card .go{display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px 18px;border-radius:999px;background:var(--water-3);color:var(--deep);text-decoration:none;text-align:center;transition:background .2s,color .2s}
+.card p:not(.price)+.go,.card ul+.go{margin-top:auto}
+.card .price~.go{margin-top:0}
+.card .go:hover{background:var(--water);color:#fff}
+.card.big .go{background:var(--sun);color:var(--navy)}
+.card.big .go:hover{background:#fff;color:var(--navy)}
+.pkg{overflow:hidden;border-radius:24px}
+.pkg-ph{display:block;width:calc(100% + 52px);max-width:none;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 80%;margin:-26px -26px 6px}
+.pkg{position:relative}.pkg .flag{position:absolute;left:16px;top:16px}
+.theme{position:relative;overflow:hidden;padding:0;min-height:0;aspect-ratio:4/3;border-radius:22px}
+.theme img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.theme span{position:relative;width:100%;padding:44px 16px 14px;background:linear-gradient(transparent,rgba(9,24,48,.8))}
+@media (min-width:761px){
+.card.big.has-ph{padding-left:calc(50% + 24px);justify-content:center;min-height:340px}
+.card.big.has-ph .ph{position:absolute;left:0;top:0;width:50%;height:100%;margin:0;aspect-ratio:auto}
+.card.big.has-ph .price,.card.big.has-ph .go{margin-top:0}
+.card.big h3{font-size:26px}
+}
+@media (max-width:760px){
+.cards:has(>:nth-child(3)){display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:calc(-1*max(4vw,16px));padding:4px max(4vw,16px) 26px;scroll-padding-inline:max(4vw,16px);scrollbar-width:none}
+.cards:has(>:nth-child(3))::-webkit-scrollbar{display:none}
+.cards:has(>:nth-child(3))>.card{flex:0 0 min(82vw,330px);scroll-snap-align:start}
+}
+@media (max-width:760px){.card.big .ph{aspect-ratio:3/2}}
+@media (min-width:1100px){
+.cards:has(>:nth-child(4):last-child):not(:has(>.big)),.cards:has(>:nth-child(3):last-child):has(>.big){grid-template-columns:repeat(4,minmax(0,1fr))}
+}
