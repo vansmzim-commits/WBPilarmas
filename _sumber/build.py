@@ -14,6 +14,9 @@ BOOKING = "https://n8n.pilarmas.online/webhook/form/booking"
 DAFTAR_HDJ = "https://n8n.pilarmas.online/webhook/form/hdjunior"  # formulir pendaftaran Kelas BIMBA HD Junior (n8n → sistem HD Junior)
 BOOK_SEKOLAH, BOOK_KOMUNITAS, BOOK_ULTAH = BOOKING + "?jenis=sekolah", BOOKING + "?jenis=komunitas", BOOKING + "?jenis=ultah"
 
+# Game "Jelajah Kawasan Pilar Mas". Website hanya memasang iklan dan tautan; game tetap berjalan di alamat ini.
+GAME = "https://vansmzim-commits.github.io/jelajah-kawasan-pilar-mas/"
+
 # Kode pelacakan Konektor (dipasang di halaman Edu Wisata).
 KONEKTOR = """<!-- Konektor Tracking Code -->
 <script>
@@ -139,6 +142,7 @@ def topbar(active):
   <a class="item" href="fasilitas.html" style="--i:1">Fasilitas</a>
   {drawer_items}
   <a class="item" href="ulang-tahun.html" style="--i:7">Paket ulang tahun</a>
+  <a class="item" href="{GAME}" target="_blank" rel="noopener" style="--i:8">Game Pilar Mas</a>
   <a class="btn brass" data-wa="{wk}" data-msg="{E(wm)}" href="#kontak">{I["wa"]}{E(wlabel if wk != "kolam" else "Chat admin Pilarmas")}</a>
 </div>'''
 
@@ -150,7 +154,7 @@ def foot():
   <div class="wrap">
     <div><h2>Tanya langsung ke admin</h2><p>Pilih kebutuhan Anda. Tombol membuka WhatsApp admin divisi yang tepat.</p></div>
     <div class="wa-grid">{"".join(f'<a data-wa="{k}" href="#kontak">{I["wa"]}{E(t)}</a>' for k, t in btns)}</div>
-    <nav aria-label="Semua halaman"><a href="index.html">Beranda</a><a href="fasilitas.html">Fasilitas</a>{"".join(f'<a href="{h}">{E(n)}</a>' for n, h, *_ in DIVS)}<a href="ulang-tahun.html">Paket ulang tahun</a></nav>
+    <nav aria-label="Semua halaman"><a href="index.html">Beranda</a><a href="fasilitas.html">Fasilitas</a>{"".join(f'<a href="{h}">{E(n)}</a>' for n, h, *_ in DIVS)}<a href="ulang-tahun.html">Paket ulang tahun</a><a href="{GAME}" target="_blank" rel="noopener">Game Pilar Mas</a></nav>
     <small>Kolam Renang Pilar Mas, Baros, Kota Sukabumi, Jawa Barat 43161. Senin–Kamis 08.00–16.30, Sabtu–Minggu 08.00–16.30, Jumat libur. <a href="https://www.google.com/maps/search/?api=1&query=Kolam+Renang+Pilar+Mas&query_place_id=ChIJv0X-8mlHaC4R28F2sM2gNaU" style="color:#FFE29A">Buka di Google Maps</a>. Harga paket di situs ini masih draf dan dapat berubah.</small>
   </div>
 </footer>
@@ -301,9 +305,8 @@ TILES = [
  ("Pelatihan perhotelan", "Siapkan karier di hotel, dalam dan luar negeri.", "Tanya program", "Global Hospitality", "global-hospitality.html#program", "dewasa karier"),
 ]
 
-# Visual tiap kartu program: foto asli bila ada, selain itu karakter di atas warna divisi
-TILE_VIS = ["f:kolam-anak", "f:kolam-perosotan", "f:kolam-utama", "c:kuya", "f:saung", "f:saung-bambu", "f:kegiatan-saung", "f:edu-trip",
-            "c:halaf", "c:monpil", "f:spelling-bee", "c:tanbo", "c:bungjin", "l:globenet", "c:bae", "l:gh"]
+# Gambar tiap kartu program: foto asli, atau gambar karakter (foto-il-*) bila belum ada foto asli
+TILE_VIS = ["f:les-kelas", "f:il-ultah-reguler", "f:kolam-ramai", "f:taman-pinus", "f:makan-saung", "f:keluarga-makan", "f:lomba-air", "f:edu-trip", "f:pelatih", "f:les-dewasa", "f:spelling-bee", "f:il-camp", "f:il-net-keluarga", "f:il-warung", "f:galon", "f:gh-kamar"]
 TILE_TAG = {0: "Paling dicari", 1: "Favorit keluarga", 11: "Libur sekolah"}
 TILE_COLOR = {"Edu Wisata": "#1E9DB0", "HD Star": "#B68A4A", "HD Star + Edu Wisata": "#B68A4A", "Globe.Net": "#3B6FB6", "Hydro": "#2FA58A", "Global Hospitality": "#7A5C9E"}
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
@@ -312,8 +315,7 @@ def tile(i, t, desc, p, d, h, f):
     if kind == "f":
         pic = f'<img src="assets/foto-{key}.webp" alt="" loading="lazy">'
     elif kind == "c":
-        pic = (f'<img class="tchar" src="assets/anim-{key}.webp" data-still="assets/char-{key}.webp" alt="" loading="lazy">' if key in ANIM
-               else f'<img class="tchar" src="assets/char-{key}.webp" alt="" loading="lazy">')
+        pic = f'<img class="tchar" src="assets/char-{key}.webp" alt="" loading="lazy">'
     else:
         pic = f'<img class="tlogo" src="assets/logo-{key}.webp" alt="" loading="lazy">'
     tag = f'<span class="ttag">{E(TILE_TAG[i])}</span>' if i in TILE_TAG else ""
@@ -321,27 +323,40 @@ def tile(i, t, desc, p, d, h, f):
             f'<span class="tpic">{pic}{tag}<span class="div">{E(d)}</span></span>'
             f'<span class="tbody"><h3>{E(t)}</h3><p>{E(desc)}</p>'
             f'<span class="tfoot"><span class="price">{harga(p)}</span><span class="more">Lihat {ARROW}</span></span></span></a>')
+PILIH = [("Berenang bersama keluarga", "Tiket Rp 20.000", "edu-wisata.html#tiket", "foto-kolam-ramai"),
+         ("Les renang", "Rp 200.000 per bulan", "edu-wisata.html#les", "foto-pelatih"),
+         ("Pesta ulang tahun", "Mulai Rp 40.000 per anak", "ulang-tahun.html", "foto-il-ultah-premium"),
+         ("Rombongan sekolah", "Rp 10.000 per siswa, Senin–Kamis", "edu-wisata.html#sekolah", "foto-edu-trip")]
 CHIPS = [("semua", "Semua"), ("anak", "Untuk anak"), ("keluarga", "Keluarga"), ("sekolah", "Sekolah"), ("komunitas", "Komunitas & kantor"), ("dewasa", "Dewasa"), ("rumah", "Rumah & usaha"), ("karier", "Karier")]
 
-b = head("Pilarmas Sukabumi", "Kolam renang, les renang, paket ulang tahun, les bahasa Inggris, internet, dan air minum dari Pilarmas Sukabumi.") + topbar("index.html")
+b = head("Pilarmas Sukabumi", "Kolam renang, les renang, paket ulang tahun, les bahasa Inggris, internet, dan air minum dari Pilarmas Sukabumi.") .replace("<body>", '<body class="home">') + topbar("index.html")
 b += f'''<main id="isi">
-<section class="hero"><div class="wrap">
-  <div class="text">
-    <h1>Hari ini mau berenang, belajar, atau merayakan sesuatu?</h1>
-    <p class="lead">Pilarmas adalah tempat wisata air dan keluarga usaha di Sukabumi: kolam renang, les renang dan bahasa Inggris, sampai internet dan air minum untuk rumah Anda.</p>
-    <div class="cta"><a class="btn wa" href="#cari">Cari program</a><a class="btn ghost" href="ulang-tahun.html">Lihat paket ulang tahun</a></div>
-    <ul class="facts"><li>Rating 4,5 di Google</li><li>Jumat libur</li><li>Tiket Rp 20.000</li><li>Kolam anak dan dewasa</li></ul>
-  </div>
-  <div class="scene mascot">{char("monpil", "hero-char")}<span class="splash" aria-hidden="true"></span><img src="assets/logo-pilarmas.webp" alt="Logo Pilarmas Kolam Renang Keluarga: pulau dengan pohon kelapa dan hammock di tengah air" width="1100" height="568"></div>
+<section class="hero2">
+  <img class="h2-foto" src="assets/foto-kolam-gunung.webp" alt="Kolam utama Pilarmas dengan pegunungan Sukabumi di belakangnya" width="960" height="720" fetchpriority="high">
+  <div class="h2-air"><svg viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 30c160-34 300-30 470-6s300 26 480 0 330-24 490 4v32H0z"/></svg>
+  <div class="wrap">
+    <h1>Berenang sambil memandang gunung di Sukabumi</h1>
+    <p class="lead">Kolam dewasa, kolam anak dengan perosotan, saung, dan kafe dalam satu kawasan di Baros.</p>
+    <div class="cta"><a class="btn h2-utama" href="edu-wisata.html#tiket">Lihat tiket masuk</a><a class="btn h2-wa" data-wa="kolam" data-msg="Halo admin Pilarmas, saya mau tanya soal berenang." href="#kontak">{I["wa"]}Tanya admin</a></div>
+    <dl class="karcis"><div><dt>Tiket masuk</dt><dd>Rp 20.000</dd></div><div><dt id="bukaHari">Sabtu sampai Kamis</dt><dd id="bukaJam">08.00–16.30</dd></div><div><dt>Nilai di Google</dt><dd>4,5 dari 5</dd></div></dl>
+  </div></div>
+</section>
+<section class="band pilih"><div class="wrap">
+  <h2>Mau ke Pilarmas untuk apa?</h2>
+  <div class="pilih-grid">{"".join(f'<a href="{h}"><img src="assets/{im}.webp" alt="" loading="lazy" width="1200" height="900"><span><b>{E(t)}</b>{E(d)}</span></a>' for t, d, h, im in PILIH)}</div>
 </div></section>
-<div class="rope"></div>
+<section class="game-ad" id="game"><div class="ga-in">
+  <img src="assets/game-poster.webp" alt="Poster game Pilar Mas: lima petualang cilik berlari bersama Dodo si dinosaurus, anak kucing, dan anak anjing, dengan Raja Naga Bara di belakang mereka" width="1080" height="1188" loading="lazy">
+  <div class="ga-teks"><h2>Ayo bertualang di Pilar Mas!</h2><p>Jelajahi kawasan Pilar Mas dalam game 3D, selesaikan misinya, lalu hadapi Raja Naga Bara. Gratis, langsung main di browser.</p>
+  <a class="btn ga-main" href="{GAME}" target="_blank" rel="noopener">Main sekarang</a>
+  <p class="game-note">Putar HP mendatar dan pakai WiFi. Dampingi anak saat bermain online.</p></div>
+</div></section>
 <section class="band finder" id="cari"><div class="wrap">
-  <h2>Program untuk siapa?</h2>
-  <p class="lead">Pilih yang paling pas. Daftar di bawah langsung menyesuaikan.</p>
-  <div class="guide">{char("bae", "", True, "guideChar")}<p class="bubble" aria-live="polite"><b id="guideName">Bae</b><span id="bubble">Halo, aku Bae! Pilih untuk siapa programnya, nanti teman-temanku yang menunjukkan.</span></p></div>
+  <h2>Cari program yang pas</h2>
   <div class="chips" role="group" aria-label="Saring program">{"".join(f'<button class="chip" data-f="{k}" aria-pressed="false">{E(t)}</button>' for k, t in CHIPS)}</div>
   <p class="count" id="count" aria-live="polite"></p>
   <div class="grid">{"".join(tile(i, *x) for i, x in enumerate(TILES))}</div>
+  <button class="btn ghost semua-btn" id="semuaBtn" type="button" hidden>Tampilkan semua program</button>
 </div></section>
 <section class="band" style="background:var(--water-3)"><div class="wrap">
   <div class="sec-head"><h2>Lima divisi, satu keluarga Pilarmas</h2><p class="lead">Setiap divisi punya halaman sendiri berisi semua programnya.</p></div>
@@ -353,21 +368,20 @@ for i, (n, href, c, d, progs) in enumerate(DIVS):
     lgh = f'<img class="div-logo" src="assets/{lg}" alt="Logo {E(n)}" loading="lazy">' if lg else ""
     b += f'''<article class="div-row{feat}"><div class="head">{lgh}<span class="badge" style="justify-self:start">{badge}</span><h3 style="font-size:28px">{E(n)}</h3><p>{E(d)}</p><a class="btn {'brass' if i == 0 else 'wa'}" style="justify-self:start" href="{href}">Buka halaman {E(n.split(' Kolam')[0])}</a></div><ul>{"".join(f'<li><a href="{h}">{E(t)}</a></li>' for t, h in progs)}</ul></article>'''
 b += '''</div></div></section>'''
-b += promo("Ulang tahun si kecil di kolam renang", "Tiga paket untuk 20 anak, mulai Rp 40.000 per anak. Hitung sendiri biayanya dan kirim langsung ke admin.", "Hitung biaya pesta", href="ulang-tahun.html#hitung")
 b += f'''<section class="band" id="suasana" style="background:var(--water-3)"><div class="wrap">
-  <div class="sec-head"><h2>Suasana di Pilarmas</h2><p class="lead">Foto asli dari kolam, saung, dan kegiatan yang pernah berlangsung di sini.</p></div>
+  <div class="sec-head"><h2>Suasana di Pilarmas</h2></div>
   <div class="gallery">
-    <figure class="g-big"><img src="assets/foto-kolam-perosotan.webp" alt="Anak-anak bermain perosotan di kolam anak" loading="lazy"><figcaption>Kolam anak</figcaption></figure>
-    <figure><img src="assets/foto-kolam-utama.webp" alt="Kolam utama Pilarmas" loading="lazy"><figcaption>Kolam utama</figcaption></figure>
-    <figure><img src="assets/foto-saung.webp" alt="Saung Pilarmas" loading="lazy"><figcaption>Saung keluarga</figcaption></figure>
+    <figure class="g-big"><img src="assets/foto-taman-bermain.webp" alt="Taman dengan tulisan LOVE dan meja batang pohon" loading="lazy"><figcaption>Taman bermain</figcaption></figure>
+    <figure><img src="assets/foto-cafeteria-malam.webp" alt="Pilarmas Cafeteria dengan lampu hias di pohon" loading="lazy"><figcaption>Pilarmas Cafeteria</figcaption></figure>
+    <figure><img src="assets/foto-taman-pinus.webp" alt="Saung di bawah pohon pinus" loading="lazy"><figcaption>Saung pinus</figcaption></figure>
+    <figure><img src="assets/foto-gor.webp" alt="Lapangan badminton dalam ruangan" loading="lazy"><figcaption>GOR badminton</figcaption></figure>
     <figure><img src="assets/foto-manasik.webp" alt="Acara manasik rombongan sekolah" loading="lazy"><figcaption>Manasik sekolah</figcaption></figure>
-    <figure><img src="assets/foto-edu-trip.webp" alt="Kunjungan TK ke kebun anggur" loading="lazy"><figcaption>Edu Trip ke kebun anggur</figcaption></figure>
   </div>
   <div class="cta" style="margin-top:20px"><a class="btn brass" href="fasilitas.html">Lihat semua fasilitas</a></div>
 </div></section>'''
 b += f'''<section class="band pals-band" id="teman"><div class="wrap">
   <div class="sec-head"><h2>Kenalan dengan teman-teman Pilarmas</h2><p class="lead">Mereka yang menyambut Anda di kolam. Ketuk salah satu untuk menyapa.</p></div>
-  <div class="pals">{"".join(f'<button class="pal" data-hi="{E(v)}">{char(k, "", False)}<span>{E(v)}</span></button>' for k, v in CHARS.items())}</div>
+  <div class="pals">{"".join(f'<button class="pal" data-hi="{E(v)}"><img class="char" src="assets/char-{k}.webp" alt="" width="{CSZ[k][0]}" height="{CSZ[k][1]}" loading="lazy"><span>{E(v)}</span></button>' for k, v in CHARS.items())}</div>
 </div></section>'''
 b += f'''<section class="band" id="lokasi"><div class="wrap visit">
   <div><h2>Mampir ke Pilarmas</h2><p class="lead">Udara Sukabumi yang sejuk, kolam yang bersih, dan tempat duduk teduh untuk orang tua.</p>
@@ -384,8 +398,8 @@ b = head("Edu Wisata Kolam Renang", "Tiket, les renang, paket ulang tahun, arisa
 b += pagehero("Edu Wisata Kolam Renang", "Edu Wisata Kolam Renang Pilarmas", "Datang untuk berenang bersama keluarga, ikut les renang, atau pesan tempat untuk ulang tahun, arisan, gathering, dan kunjungan sekolah.", f'<a class="btn brass" data-wa="kolam" href="#kontak">{I["wa"]}Tanya admin kolam</a><a class="btn ghost" href="#booking">Booking rombongan</a>', mascot="logo-pilarmas.webp")
 b += subnav([("Tiket", "tiket"), ("Fasilitas", "fasilitas"), ("Les renang", "les"), ("Ulang tahun", "ultah"), ("Arisan & keluarga", "arisan"), ("Komunitas & kantor", "komunitas"), ("Sekolah", "sekolah"), ("Musiman", "musiman"), ("Galeri", "kegiatan"), ("Tanya jawab", "faq")])
 b += section("tiket", "Tiket", "Satu tiket sudah termasuk trampolin dan karaoke di kafe. Anak di bawah 2 tahun gratis.", [
-  card("Tiket harian", "Akses kolam dewasa dan kolam anak. Buka Senin–Kamis 08.00–16.30, Sabtu–Minggu 08.00–16.30. Jumat libur.", "Rp 20.000, dewasa dan anak", go="Tanya admin kolam", wa="kolam", img="kolam-perosotan", alt="Kolam anak Pilarmas dengan perosotan"),
-  card("Sewa kolam privat", "Kolam ditutup untuk umum selama 2 sampai 3 jam, khusus keluarga atau rombongan Anda, di luar jam ramai.", "Tanya admin", go="Cek tanggal", wa="acara", img="kolam-utama", alt="Kolam utama Pilarmas dengan gazebo biru"),
+  card("Tiket harian", "Akses kolam dewasa dan kolam anak. Buka Senin–Kamis 08.00–16.30, Sabtu–Minggu 08.00–16.30. Jumat libur.", "Rp 20.000, dewasa dan anak", go="Tanya admin kolam", wa="kolam", img="kolam-ramai", alt="Keluarga dan anak-anak berenang di kolam Pilarmas"),
+  card("Sewa kolam privat", "Kolam ditutup untuk umum selama 2 sampai 3 jam, khusus keluarga atau rombongan Anda, di luar jam ramai.", "Tanya admin", go="Cek tanggal", wa="acara", img="kolam-gunung", alt="Kolam utama Pilarmas yang kosong dengan latar pegunungan"),
 ])
 b += f'''<section class="band" id="fasilitas"><div class="wrap"><div class="sec-head"><h2>Fasilitas di Pilarmas</h2><p class="lead">Semua ada di satu kawasan, jadi keluarga bisa seharian di sini.</p></div>
 <div class="gallery">
@@ -401,42 +415,42 @@ b += f'''<section class="band" id="fasilitas"><div class="wrap"><div class="sec-
 LES_INFO = "Pendaftaran Rp 100.000 sekali. 4 pertemuan sebulan"
 b += f'''<section class="band" id="les" style="background:var(--water-3)"><div class="wrap"><div class="sec-head">{char("kuya", "sec-char")}<h2>Les renang</h2><p class="lead">Kelas setiap Minggu pukul 13.30 selama 90 menit, satu pelatih untuk 4 sampai 5 anak. Pelatih bersertifikat PRSI.</p></div><div class="cards">'''
 b += "".join([
-  card("Les renang anak", "Mulai usia 6 tahun, 4 sampai 5 anak per pelatih, setiap Minggu pukul 13.30 selama 90 menit. Anak yang masih takut air tetap diperhatikan pelatih.", ("Rp 250.000", "Rp 200.000/bulan"), LES_INFO, tag="Paling diminati", go="Daftar online", href="https://daftarlesrenang.pilarmas.online/", big=True, img="kolam-anak", alt="Anak-anak belajar di kolam anak Pilarmas"),
-  card("Les renang dewasa", "Dewasa yang ingin belajar berenang juga boleh ikut kelas setiap Minggu pukul 13.30.", ("Rp 250.000", "Rp 200.000/bulan"), LES_INFO, tag="Dewasa", go="Daftar online", href="https://daftarlesrenang.pilarmas.online/"),
-  card("Kelas private", "Satu pelatih untuk satu anak. Biaya dan jadwal diatur bersama admin.", "Tanya admin", tag="Private", go="Tanya admin les", wa="les", msg="Halo admin Pilarmas, saya mau tanya kelas private les renang."),
-  card("Jadi member", "Peserta les menjadi member: tidak bayar tiket masuk saat les dan bisa berenang selama masa member. Satu anak boleh didampingi satu orang dewasa tanpa tiket.", tag="Untuk peserta"),
-  card("Anak di bawah 6 tahun", "Belum bisa ikut les. Si kecil tetap bisa bermain di 4 kolam anak dengan pendampingan orang tua.", "Tiket Rp 20.000", tag="Si kecil", go="Lihat tiket", href="#tiket"),
+  card("Les renang anak", "Mulai usia 6 tahun, 4 sampai 5 anak per pelatih, setiap Minggu pukul 13.30 selama 90 menit. Anak yang masih takut air tetap diperhatikan pelatih.", ("Rp 250.000", "Rp 200.000/bulan"), LES_INFO, tag="Paling diminati", go="Daftar online", href="https://daftarlesrenang.pilarmas.online/", big=True, img="les-kelas", alt="Peserta les berenang di kolam dengan pelatih di tepi"),
+  card("Les renang dewasa", "Dewasa yang ingin belajar berenang juga boleh ikut kelas setiap Minggu pukul 13.30.", ("Rp 250.000", "Rp 200.000/bulan"), LES_INFO, tag="Dewasa", go="Daftar online", href="https://daftarlesrenang.pilarmas.online/", img="les-dewasa", alt="Peserta dewasa berlatih di kolam Pilarmas"),
+  card("Kelas private", "Satu pelatih untuk satu anak. Biaya dan jadwal diatur bersama admin.", "Tanya admin", tag="Private", go="Tanya admin les", wa="les", msg="Halo admin Pilarmas, saya mau tanya kelas private les renang.", img="pelatih", alt="Pelatih renang Pilarmas memberi aba-aba di kolam"),
+  card("Jadi member", "Peserta les menjadi member: tidak bayar tiket masuk saat les dan bisa berenang selama masa member. Satu anak boleh didampingi satu orang dewasa tanpa tiket.", tag="Untuk peserta", img="les-tepi", alt="Pelatih mengawasi peserta di kolam Pilarmas"),
+  card("Anak di bawah 6 tahun", "Belum bisa ikut les. Si kecil tetap bisa bermain di 4 kolam anak dengan pendampingan orang tua.", "Tiket Rp 20.000", tag="Si kecil", go="Lihat tiket", href="#tiket", img="kolam-bermain", alt="Kolam anak Pilarmas dengan perosotan dan ban renang"),
 ])
 b += "</div>" + perks(["Pelatih bersertifikat PRSI", "Peserta jadi member", "1 pendamping dewasa gratis tiket", "Bayar pendaftaran di loket"]) + "</div></section>"
 b += promo("Daftar les renang secara online", "Isi formulir pendaftaran, lalu admin menghubungi Anda untuk konfirmasi jadwal kelas.", "Buka formulir les renang", href="https://daftarlesrenang.pilarmas.online/")
 b += section("ultah", "Paket ulang tahun anak", "Untuk 20 anak, sudah termasuk tiket renang, dekor, snack, MC, dan games air.", [
-  card("Hemat", "Pesta simpel di pinggir kolam, boleh bawa kue sendiri. Senin sampai Kamis, 2 jam.", "Rp 40.000/anak", go="Lihat isi paket", href="ulang-tahun.html#paket"),
-  card("Reguler", "Ditambah nasi box, kue 18 cm, dekor tema, goodie bag, dan gazebo. 2,5 jam.", "Rp 85.000/anak", tag="Paling laris", go="Lihat isi paket", href="ulang-tahun.html#paket", big=True),
-  card("Premium", "Dekor tema penuh, kue karakter, badut atau MC profesional, dan foto 1 jam. 3 jam.", "Rp 150.000/anak", go="Lihat isi paket", href="ulang-tahun.html#paket"),
+  card("Hemat", "Pesta simpel di pinggir kolam, boleh bawa kue sendiri. Senin sampai Kamis, 2 jam.", "Rp 40.000/anak", go="Lihat isi paket", href="ulang-tahun.html#paket", img="il-ultah-hemat", alt=""),
+  card("Reguler", "Ditambah nasi box, kue 18 cm, dekor tema, goodie bag, dan gazebo. 2,5 jam.", "Rp 85.000/anak", tag="Paling laris", go="Lihat isi paket", href="ulang-tahun.html#paket", big=True, img="il-ultah-reguler", alt=""),
+  card("Premium", "Dekor tema penuh, kue karakter, badut atau MC profesional, dan foto 1 jam. 3 jam.", "Rp 150.000/anak", go="Lihat isi paket", href="ulang-tahun.html#paket", img="il-ultah-premium", alt=""),
 ])
 b += section("arisan", "Arisan & kumpul keluarga", "Mama ngobrol dengan tenang, anak-anak berenang di kolam anak dengan pendampingan orang tua.", [
-  card("Arisan santai", "Gazebo 3 jam di hari kerja, pukul 09.00 sampai 13.00. Teh, kopi, snack, nasi box, dan anak boleh berenang.", "Tanya admin", "Tiket masuk Rp 20.000/orang", tag="Hari kerja", go="Booking online", href=BOOK_KOMUNITAS, img="saung", alt="Deretan saung di area Pilarmas"),
-  card("Arisan plus senam air", "Arisan santai ditambah 30 menit senam air dipandu instruktur.", "Tanya admin", "Tiket masuk Rp 20.000/orang", go="Booking online", href=BOOK_KOMUNITAS),
-  card("Kumpul keluarga besar dan reuni", "Area semi-privat 4 jam, tiket renang, prasmanan, dan sound sederhana.", "Tanya admin", "Tiket masuk Rp 20.000/orang", go="Booking online", href=BOOK_KOMUNITAS),
-  card("Syukuran, halal bihalal, aqiqah", "Tempat, konsumsi, meja, tenda, dan MC sesuai kebutuhan acara.", "Tanya admin", go="Konsultasi acara", wa="acara"),
+  card("Arisan santai", "Gazebo 3 jam di hari kerja, pukul 09.00 sampai 13.00. Teh, kopi, snack, nasi box, dan anak boleh berenang.", "Tanya admin", "Tiket masuk Rp 20.000/orang", tag="Hari kerja", go="Booking online", href=BOOK_KOMUNITAS, img="makan-saung", alt="Ibu-ibu makan bersama di saung Pilarmas"),
+  card("Arisan plus senam air", "Arisan santai ditambah 30 menit senam air dipandu instruktur.", "Tanya admin", "Tiket masuk Rp 20.000/orang", go="Booking online", href=BOOK_KOMUNITAS, img="il-senam-air", alt=""),
+  card("Kumpul keluarga besar dan reuni", "Area semi-privat 4 jam, tiket renang, prasmanan, dan sound sederhana.", "Tanya admin", "Tiket masuk Rp 20.000/orang", go="Booking online", href=BOOK_KOMUNITAS, img="keluarga-makan", alt="Keluarga makan bersama di bawah payung dekat mural"),
+  card("Syukuran, halal bihalal, aqiqah", "Tempat, konsumsi, meja, tenda, dan MC sesuai kebutuhan acara.", "Tanya admin", go="Konsultasi acara", wa="acara", img="pendopo-taman", alt="Pendopo Pilarmas dengan lantai kayu"),
 ], alt=True)
 b += section("komunitas", "Gathering komunitas & perusahaan", "Untuk kantor, pabrik, komunitas usaha, hobi, dan majelis taklim.", [
-  card("Family gathering kantor dan pabrik", "Renang keluarga karyawan, lomba air, doorprize, prasmanan, dan MC.", "Tanya admin", "Tiket masuk Rp 20.000/orang", go="Minta penawaran", wa="acara", img="saung-bambu", alt="Saung bambu Pilarmas"),
+  card("Family gathering kantor dan pabrik", "Renang keluarga karyawan, lomba air, doorprize, prasmanan, dan MC.", "Tanya admin", "Tiket masuk Rp 20.000/orang", go="Minta penawaran", wa="acara", img="lomba-air", alt="Peserta gathering mengikuti lomba di Pilarmas"),
   card("Kopdar komunitas", "Area 3 jam, snack atau nasi box, sound, dan renang bebas.", "Tanya admin", "Tiket masuk Rp 20.000/orang", go="Booking online", href=BOOK_KOMUNITAS, img="kegiatan-saung", alt="Kegiatan bersama di saung Pilarmas"),
-  card("Rekreasi majelis taklim", "Jadwal khusus, konsumsi, dan waktu salat yang sudah diatur.", "Tanya admin", "Tiket masuk Rp 20.000/orang", go="Booking online", href=BOOK_KOMUNITAS),
-  card("Lomba renang Pilarmas", "Lomba antar-sekolah dan komunitas yang diadakan Pilarmas. Terbuka untuk sponsor.", "Tanya admin", go="Info lomba dan sponsor", wa="acara"),
+  card("Rekreasi majelis taklim", "Jadwal khusus, konsumsi, dan waktu salat yang sudah diatur.", "Tanya admin", "Tiket masuk Rp 20.000/orang", go="Booking online", href=BOOK_KOMUNITAS, img="arisan-ibu", alt="Rombongan ibu-ibu berkumpul di gazebo Pilarmas"),
+  card("Lomba renang Pilarmas", "Lomba antar-sekolah dan komunitas yang diadakan Pilarmas. Terbuka untuk sponsor.", "Tanya admin", go="Info lomba dan sponsor", wa="acara", img="il-lomba-renang", alt=""),
 ])
 b += section("sekolah", "Program untuk sekolah", "Untuk TK, PAUD, bimbel, SD, dan SMP. Minimal 20 siswa, gratis 4 guru untuk setiap 20 siswa (berlaku kelipatan).", [
   card("Edu Trip Pilarmas", "Satu hari kunjungan dengan tiga pos belajar:", "Tanya admin", "Paket dengan tiga pos belajar, harga sesuai jumlah siswa", tag="Hanya di Pilarmas", go="Booking jadwal kunjungan", href=BOOK_SEKOLAH, big=True,
        bullets=["Renang dan keselamatan di air", "Dari mana air minum kita? bersama Hydro Pilarmas", "Games bahasa Inggris bersama HD Star"], img="edu-trip", alt="Rombongan TK belajar di kebun anggur Pilarmas"),
   card("Kunjungan rombongan sekolah", "Berenang, trampolin, dan karaoke di kafe, plus kebun anggur edukasi dan area manasik untuk TK dan PAUD.", ("Rp 30.000", "Rp 10.000/siswa"), "Senin–Kamis. Sabtu, Minggu, dan tanggal merah Rp 15.000/siswa. Booking dengan DP minimal Rp 100.000", go="Booking jadwal", href=BOOK_SEKOLAH, img="manasik", alt="Rombongan sekolah di acara manasik Pilarmas"),
-  card("Perpisahan dan wisuda TK", "Tempat, dekor, sound, konsumsi, dan renang setelah acara.", "Tanya admin", go="Konsultasi acara", wa="acara"),
+  card("Perpisahan dan wisuda TK", "Tempat, dekor, sound, konsumsi, dan renang setelah acara.", "Tanya admin", go="Konsultasi acara", wa="acara", img="perpisahan", alt="Anak-anak tampil di panggung Pilarmas saat acara perpisahan"),
 ], alt=True)
 b += promo("Booking rombongan & acara secara online", "Untuk sekolah, PAUD, bimbel, komunitas, kantor, keluarga besar, dan ulang tahun. Isi tanggal dan jumlah peserta, admin mengonfirmasi lewat WhatsApp.", "Buka formulir booking", href=BOOKING).replace('<section class="promo">', '<section class="promo" id="booking">', 1)
 b += section("musiman", "Program musiman", None, [
-  card("Splash & Speak Camp", "Lima hari saat libur sekolah: renang pagi, bahasa Inggris bersama HD Star, dan games.", "Mulai Rp 350.000/anak", "Juni sampai Juli, dan Desember", go="Daftar camp", wa="hdstar"),
-  card("Lomba air 17 Agustus", "Lomba air untuk anak dan keluarga.", "Tanya biaya pendaftaran", "Setiap Agustus", go="Info lomba", wa="acara"),
-  card("Paket halal bihalal", "Paket kumpul keluarga besar dan kantor setelah Lebaran.", "Tanya admin", "Bulan Syawal", go="Pesan tempat", wa="acara"),
+  card("Splash & Speak Camp", "Lima hari saat libur sekolah: renang pagi, bahasa Inggris bersama HD Star, dan games.", "Mulai Rp 350.000/anak", "Juni sampai Juli, dan Desember", go="Daftar camp", wa="hdstar", img="il-camp", alt=""),
+  card("Lomba air 17 Agustus", "Lomba air untuk anak dan keluarga.", "Tanya biaya pendaftaran", "Setiap Agustus", go="Info lomba", wa="acara", img="il-agustus", alt=""),
+  card("Paket halal bihalal", "Paket kumpul keluarga besar dan kantor setelah Lebaran.", "Tanya admin", "Bulan Syawal", go="Pesan tempat", wa="acara", img="tenda-taman", alt="Tenda dan taman di samping kolam Pilarmas"),
 ])
 b += kegiatan("kegiatan", "Galeri kegiatan", "Kunjungan sekolah, acara komunitas, dan liburan keluarga yang pernah berlangsung di Pilarmas. Ketuk foto untuk memperbesar.", [
   ("g-libur-perosotan", "Libur akhir tahun", "Desember 2025", "Anak-anak meluncur di perosotan kolam anak saat libur akhir tahun", "tall"),
@@ -466,26 +480,26 @@ b += f'''<section class="band"><div class="wrap"><div class="sec-head"><h2>Sekil
 <ul class="facts">{"".join(f'<li><a href="#{a}" style="color:inherit;text-decoration:none">{E(t)}</a></li>' for t, a in SEKILAS)}</ul></div></section>'''
 b += section("kolam", "Kolam renang", "Kolam dewasa dan kolam anak dengan pemandangan pegunungan Sukabumi.", [
   card("Kolam utama", "Kolam besar berair jernih dengan latar pegunungan, dikelilingi taman, meja teduh, dan gazebo di pinggir kolam.", "Tiket Rp 20.000, dewasa dan anak", img="kolam-gunung", alt="Kolam utama Pilarmas dengan pegunungan di belakangnya", go="Lihat tiket", href="edu-wisata.html#tiket", big=True),
-  card("Kolam anak dan perosotan", "Kolam dangkal dengan perosotan dan air mancur, tempat anak bermain dan belajar renang.", img="kolam-perosotan", alt="Kolam anak Pilarmas dengan perosotan", go="Lihat les renang", href="edu-wisata.html#les"),
-  card("Suasana kolam", "Kolam ramai tapi tetap nyaman, dengan meja dan kursi untuk orang tua di tepi kolam.", img="kolam-utama", alt="Anak-anak berenang di kolam utama Pilarmas", go="Sewa kolam privat", href="edu-wisata.html#tiket"),
-  card("Pelatih renang", "Pelatih bersertifikat PRSI untuk les renang anak mulai usia 6 tahun dan dewasa. Anak berenang dengan pendampingan orang tua.", go="Tanya admin kolam", wa="kolam", msg="Halo admin Pilarmas, saya mau tanya soal pelatih renang."),
+  card("Kolam anak dan perosotan", "Kolam dangkal dengan perosotan dan air mancur, tempat anak bermain dan belajar renang.", go="Lihat les renang", href="edu-wisata.html#les", img="kolam-bermain", alt="Kolam anak Pilarmas dengan perosotan dan ban renang"),
+  card("Suasana kolam", "Kolam ramai tapi tetap nyaman, dengan meja dan kursi untuk orang tua di tepi kolam.", go="Sewa kolam privat", href="edu-wisata.html#tiket", img="renang-siang", alt="Anak-anak berenang di kolam Pilarmas"),
+  card("Pelatih renang", "Pelatih bersertifikat PRSI untuk les renang anak mulai usia 6 tahun dan dewasa. Anak berenang dengan pendampingan orang tua.", go="Tanya admin kolam", wa="kolam", msg="Halo admin Pilarmas, saya mau tanya soal pelatih renang.", img="pelatih", alt="Pelatih renang Pilarmas memberi aba-aba di kolam"),
 ])
 b += section("taman", "Taman & area bermain anak", "Setelah berenang, anak masih bisa bermain dan keluarga bisa berfoto.", [
   card("Taman bermain anak", "Area bermain dengan wahana anak, rumput hijau, dan tempat duduk unik dari batang pohon.", img="taman-bermain", alt="Taman bermain anak Pilarmas dengan tulisan LOVE dan wahana anak", go="Tanya admin kolam", wa="kolam", msg="Halo admin Pilarmas, saya mau tanya taman bermain anak.", big=True),
-  card("Spot foto", "Tulisan LOVE, patung unta, dan mural warna-warni di sekitar kawasan, cocok untuk foto keluarga."),
+  card("Spot foto", "Tulisan LOVE, patung unta, dan mural warna-warni di sekitar kawasan, cocok untuk foto keluarga.", img="keluarga-makan", alt="Mural warna-warni di area duduk Pilarmas"),
   card("Taman dan kolam ikan", "Taman tertata dengan jalan setapak batu dan kolam ikan di depan gedung dua lantai.", img="taman-kolam-ikan", alt="Taman dan kolam ikan di depan gedung Pilarmas"),
 ], alt=True)
 b += section("kuliner", "Kuliner & bersantai", "Tidak perlu keluar kawasan untuk makan dan minum.", [
   card("Pilarmas Cafeteria", "Kafe kontainer dengan menu makanan berat, camilan, es krim, jus, dan minuman dingin. Harga mulai belasan ribu rupiah.", img="cafeteria", alt="Pilarmas Cafeteria dengan papan daftar menu", go="Tanya menu", wa="kolam", msg="Halo admin Pilarmas, saya mau tanya menu Pilarmas Cafeteria.", big=True),
   card("Area duduk outdoor dan live musik", "Meja di bawah pohon berlampu, ramai di sore hari, dengan panggung kecil untuk live musik.", img="cafeteria-malam", alt="Area duduk outdoor Pilarmas Cafeteria dengan lampu di pohon"),
-  card("Raja Coffee Pilar Mas", "Kopi dan minuman hangat untuk orang tua yang menunggu anak berenang atau les."),
+  card("Raja Coffee Pilar Mas", "Kopi dan minuman hangat untuk orang tua yang menunggu anak berenang atau les.", img="il-kopi", alt=""),
 ])
 b += section("saung", "Saung, gazebo & area acara", "Tempat duduk teduh untuk keluarga, arisan, ulang tahun, dan rombongan.", [
   card("Saung di taman pinus", "Deretan saung di bawah pohon pinus, cocok untuk keluarga yang menunggu anak berenang.", img="taman-pinus", alt="Deretan saung Pilarmas di bawah pohon pinus", go="Booking rombongan", href=BOOK_KOMUNITAS, big=True),
   card("Saung bambu", "Saung lantai kayu dengan mural, untuk arisan, pengajian kecil, dan acara keluarga.", img="saung-bambu-2", alt="Saung Bambu Pilarmas dengan lantai kayu dan mural", go="Tanya admin acara", wa="acara", msg="Halo admin Pilarmas, saya mau tanya sewa Saung bambu."),
   card("Pendopo Laguna", "Pendopo beratap dengan lantai kayu, untuk kegiatan rombongan dan komunitas.", img="pendopo", alt="Pendopo kayu di area Pilarmas", go="Tanya admin acara", wa="acara", msg="Halo admin Pilarmas, saya mau tanya sewa Pendopo Laguna."),
   card("Area beratap dekat kolam", "Area terbuka beratap untuk acara, lomba, dan family gathering.", img="area-acara", alt="Area beratap dengan lantai kayu di dekat kolam Pilarmas", go="Minta penawaran", wa="acara", msg="Halo admin Pilarmas, saya mau tanya area untuk acara."),
-  card("Gazebo keluarga", "Gazebo untuk paket ulang tahun Reguler dan arisan santai di hari kerja. Tersedia juga meja, tenda, dan sound sederhana untuk acara.", go="Lihat paket ulang tahun", href="ulang-tahun.html"),
+  card("Gazebo keluarga", "Gazebo untuk paket ulang tahun Reguler dan arisan santai di hari kerja. Tersedia juga meja, tenda, dan sound sederhana untuk acara.", go="Lihat paket ulang tahun", href="ulang-tahun.html", img="gazebo", alt="Gazebo biru Pilarmas dengan lantai keramik"),
 ], alt=True)
 b += section("olahraga", "Olahraga & edukasi", "Bukan hanya berenang. Ada tempat olahraga dan belajar di luar kelas.", [
   card("GOR badminton", "Lapangan badminton indoor dengan atap tinggi dan lantai karpet lapangan.", img="gor", alt="Lapangan badminton indoor GOR Pilarmas", go="Tanya jadwal sewa", wa="kolam", msg="Halo admin Pilarmas, saya mau tanya jadwal sewa GOR badminton.", big=True),
@@ -526,7 +540,7 @@ b += f'''<section class="band" id="paket"><div class="wrap">
 <div class="toggle" id="dayToggle" role="group" aria-label="Pilih hari acara"><span class="knob" aria-hidden="true"></span><button aria-pressed="true">Hari kerja</button><button aria-pressed="false">Akhir pekan</button></div>
 <div class="pkgs">'''
 for key, name, wd, we, sub, when, items, best in PK:
-    b += f'''<article class="pkg{' best' if best else ''}">{'<span class="flag">Paling laris</span>' if best else ''}<h3 style="font-size:26px">{name}</h3><p>{E(sub)}</p><p class="amt"><span data-wd="{wd}" data-we="{we}">{rp(wd)}</span> <small>/anak</small></p><p style="font-size:14px">{E(when)}</p><ul>{"".join(f"<li>{E(i)}</li>" for i in items)}</ul><a class="btn {'brass' if best else 'wa'}" href="#hitung" data-pick="{key}">Pilih {name}</a></article>'''
+    b += f'''<article class="pkg{' best' if best else ''}"><img class="pkg-ph" src="assets/foto-il-ultah-{key}.webp" alt="" loading="lazy" width="1000" height="750">{'<span class="flag">Paling laris</span>' if best else ''}<h3 style="font-size:26px">{name}</h3><p>{E(sub)}</p><p class="amt"><span data-wd="{wd}" data-we="{we}">{rp(wd)}</span> <small>/anak</small></p><p style="font-size:14px">{E(when)}</p><ul>{"".join(f"<li>{E(i)}</li>" for i in items)}</ul><a class="btn {'brass' if best else 'wa'}" href="#hitung" data-pick="{key}">Pilih {name}</a></article>'''
 b += f'''</div>
 <ol class="steps" style="margin-top:28px"><li><h3>Pilih paket</h3><p>Tambahkan kue, badut, atau foto kalau perlu.</p></li><li><h3>Kirim ke admin</h3><p>Sebutkan tanggal, jumlah anak, dan usia yang berulang tahun.</p></li><li><h3>Bayar DP 50%</h3><p>Tanggal terkunci, sisanya dilunasi di hari acara.</p></li></ol>
 </div></section>
@@ -544,10 +558,10 @@ b += f'''</div>
 {promo("Sudah pilih paket? Booking tanggalnya online", "Isi tanggal, jumlah tamu, dan rencana acara. Admin mengecek tanggal kosong lalu mengonfirmasi lewat WhatsApp.", "Booking ulang tahun", href=BOOK_ULTAH)}
 <section class="band" id="tema"><div class="wrap"><div class="sec-head"><h2>Tema dekor</h2><p class="lead">Untuk paket Reguler dan Premium. Pilih satu saat memesan.</p></div>
 <div class="themes">
-<div class="theme" style="background:linear-gradient(160deg,#1E9DB0,#15284A)">Petualangan bawah laut</div>
-<div class="theme" style="background:linear-gradient(160deg,#F2B544,#2FA58A)">Pesta tropis</div>
-<div class="theme" style="background:linear-gradient(160deg,#7FD1D8,#7A5C9E)">Putri duyung</div>
-<div class="theme" style="background:linear-gradient(160deg,#B68A4A,#15284A)">Bajak laut</div>
+<div class="theme"><img src="assets/foto-il-tema-laut.webp" alt="" loading="lazy" width="1000" height="750"><span>Petualangan bawah laut</span></div>
+<div class="theme"><img src="assets/foto-il-tema-tropis.webp" alt="" loading="lazy" width="1000" height="750"><span>Pesta tropis</span></div>
+<div class="theme"><img src="assets/foto-il-tema-duyung.webp" alt="" loading="lazy" width="1000" height="750"><span>Putri duyung</span></div>
+<div class="theme"><img src="assets/foto-il-tema-bajak.webp" alt="" loading="lazy" width="1000" height="750"><span>Bajak laut</span></div>
 </div></div></section>
 <section class="band" id="tambahan" style="background:var(--water-3)"><div class="wrap"><div class="sec-head"><h2>Tambahan</h2><p class="lead">Bisa ditambahkan ke paket mana pun.</p></div>
 <div style="overflow-x:auto"><table class="addon"><thead><tr><th>Tambahan</th><th>Harga</th></tr></thead><tbody>{"".join(f"<tr><td>{E(n)}</td><td>{rp(p)}{'/anak' if per == 'anak' else ''}</td></tr>" for n, p, per in AD)}<tr><td>Nasi box pendamping dewasa</td><td>Rp 27.000/orang</td></tr></tbody></table></div>
@@ -568,10 +582,10 @@ b = head("HD Star Course Pilarmas", "Les bahasa Inggris HD Star Course untuk ana
 b += pagehero("HD Star Course", "Anak berani bicara bahasa Inggris", "Kelas kecil, belajar aktif, dan banyak praktik bicara. Ada kelas di luar ruangan supaya anak tidak bosan.", f'<a class="btn brass" href="https://daftarsiswahd.pilarmas.online/">Daftar online</a><a class="btn ghost" data-wa="hdstar" data-msg="Halo HD Star, saya mau tanya kelas untuk anak saya." href="#kontak">{I["wa"]}Tanya admin</a>', mascot="logo-hdstar.webp")
 b += subnav([("Kelas", "kelas"), ("HD Junior", "junior"), ("Program khusus", "khusus"), ("Untuk sekolah", "sekolah"), ("Cara daftar", "daftar"), ("Galeri", "kegiatan"), ("Tanya jawab", "faq")])
 b += section("kelas", "Kelas sesuai usia", "Setiap murid baru ikut tes penempatan, lalu orang tua menerima laporan perkembangan berkala.", [
-  card("Kids English", "Usia 5 sampai 8 tahun. Kosakata, lagu, cerita, dan games.", "Tanya biaya bulanan", tag="Anak", go="Tanya jadwal", wa="hdstar"),
-  card("Juniors English", "Usia 9 sampai 12 tahun. Percakapan sehari-hari, membaca, dan menulis sederhana.", "Tanya biaya bulanan", tag="Paling diminati", go="Tanya jadwal", wa="hdstar", big=True),
-  card("Teens Conversation", "Usia 13 sampai 17 tahun. Speaking, presentasi, dan persiapan ujian sekolah.", "Tanya biaya bulanan", tag="Remaja", go="Tanya jadwal", wa="hdstar"),
-  card("Kelas privat", "Satu guru untuk satu murid, jadwal fleksibel, materi sesuai kebutuhan.", "Tanya biaya per pertemuan", tag="Semua usia", go="Tanya jadwal", wa="hdstar"),
+  card("Kids English", "Usia 5 sampai 8 tahun. Kosakata, lagu, cerita, dan games.", "Tanya biaya bulanan", tag="Anak", go="Tanya jadwal", wa="hdstar", img="il-kids", alt=""),
+  card("Juniors English", "Usia 9 sampai 12 tahun. Percakapan sehari-hari, membaca, dan menulis sederhana.", "Tanya biaya bulanan", tag="Paling diminati", go="Tanya jadwal", wa="hdstar", big=True, img="il-juniors", alt=""),
+  card("Teens Conversation", "Usia 13 sampai 17 tahun. Speaking, presentasi, dan persiapan ujian sekolah.", "Tanya biaya bulanan", tag="Remaja", go="Tanya jadwal", wa="hdstar", img="il-teens", alt=""),
+  card("Kelas privat", "Satu guru untuk satu murid, jadwal fleksibel, materi sesuai kebutuhan.", "Tanya biaya per pertemuan", tag="Semua usia", go="Tanya jadwal", wa="hdstar", img="il-privat", alt=""),
 ], ch="tanbo")
 # --- HD Junior: Kelas BIMBA usia 4–6 tahun (bagian dari HD Star) ---
 # Tampilan khusus memakai warna brand HD Junior (navy #0B2D6B, kuning #FFC700 + aksen ceria). CSS: .hdj di assets/style.css
@@ -603,14 +617,14 @@ b += f'''<section class="band hdj" id="junior"><div class="wrap">
 </div></section>'''
 b += promo("Daftar HD Star secara online", "Isi formulir pendaftaran siswa, lalu admin menghubungi Anda untuk jadwal kelas coba.", "Buka formulir pendaftaran", href="https://daftarsiswahd.pilarmas.online/")
 b += section("khusus", "Program khusus", None, [
-  card("Kelas pagi hari kerja", "Senin sampai Jumat pagi, untuk anak usia dini, homeschooling, atau anak yang sekolah siang.", "Tanya biaya", tag="Baru", go="Tanya jadwal", wa="hdstar"),
-  card("Outdoor English class", "Belajar di luar ruangan dengan role play, games, dan praktik bicara langsung.", "Tanya biaya per sesi", go="Tanya jadwal", wa="hdstar"),
+  card("Kelas pagi hari kerja", "Senin sampai Jumat pagi, untuk anak usia dini, homeschooling, atau anak yang sekolah siang.", "Tanya biaya", tag="Baru", go="Tanya jadwal", wa="hdstar", img="il-pagi", alt=""),
+  card("Outdoor English class", "Belajar di luar ruangan dengan role play, games, dan praktik bicara langsung.", "Tanya biaya per sesi", go="Tanya jadwal", wa="hdstar", img="il-outdoor", alt=""),
   card("Spelling Bee Contest", "Lomba mengeja bahasa Inggris yang diadakan HD Star di Edu Wisata Pilarmas. Pantau jadwal lomba berikutnya.", "Tanya jadwal lomba", tag="Event", go="Info lomba berikutnya", wa="hdstar", img="spelling-bee", alt="Peserta Spelling Bee Contest HD Star"),
-  card("Splash & Speak Camp", "Lima hari saat libur sekolah: bahasa Inggris dan renang pagi di Edu Wisata Pilarmas.", "Mulai Rp 350.000/anak", "Juni sampai Juli, dan Desember", go="Lihat camp", href="edu-wisata.html#musiman"),
+  card("Splash & Speak Camp", "Lima hari saat libur sekolah: bahasa Inggris dan renang pagi di Edu Wisata Pilarmas.", "Mulai Rp 350.000/anak", "Juni sampai Juli, dan Desember", go="Lihat camp", href="edu-wisata.html#musiman", img="il-camp", alt=""),
 ], alt=True)
 b += section("sekolah", "Kerja sama dengan sekolah", None, [
-  card("English day di sekolah", "Tim HD Star datang ke sekolah untuk kegiatan bahasa Inggris satu hari.", "Tanya biaya per siswa", go="Ajukan jadwal", wa="hdstar"),
-  card("Edu Trip Pilarmas", "Kunjungan sekolah ke Pilarmas: renang, edukasi air bersih, dan games bahasa Inggris.", "Tanya admin", go="Lihat Edu Trip", href="edu-wisata.html#sekolah"),
+  card("English day di sekolah", "Tim HD Star datang ke sekolah untuk kegiatan bahasa Inggris satu hari.", "Tanya biaya per siswa", go="Ajukan jadwal", wa="hdstar", img="il-englishday", alt=""),
+  card("Edu Trip Pilarmas", "Kunjungan sekolah ke Pilarmas: renang, edukasi air bersih, dan games bahasa Inggris.", "Tanya admin", go="Lihat Edu Trip", href="edu-wisata.html#sekolah", img="kebun-anggur", alt="Siswa memegang anggur di kebun anggur Pilarmas"),
 ])
 b += steps("daftar", "Cara daftar", [("Isi formulir online", "Daftar di daftarsiswahd.pilarmas.online atau chat admin."), ("Kelas coba", "Anak ikut satu sesi dan tes penempatan."), ("Pilih jadwal", "Admin bantu mencari kelas yang pas."), ("Mulai belajar", "Laporan perkembangan dikirim berkala.")], alt=True)
 b += kegiatan("kegiatan", "Galeri kegiatan", "Lomba dan kegiatan siswa HD Star. Ketuk foto untuk memperbesar.", [
@@ -626,13 +640,13 @@ b = head("Globe.Net Pilarmas", "Internet rumah dan usaha Globe.Net di Sukabumi."
 b += pagehero("Globe.Net", "Internet stabil untuk rumah dan usaha", "Cek dulu apakah lokasi Anda sudah terjangkau, lalu pilih paket sesuai kebutuhan.", f'<a class="btn brass" data-wa="globenet" data-msg="Halo Globe.Net, saya mau cek jangkauan internet di alamat saya: " href="#kontak">{I["wa"]}Cek jangkauan</a>', navy=True, mascot="logo-globenet.webp")
 b += subnav([("Internet rumah", "rumah"), ("Usaha & kantor", "usaha"), ("Cara pasang", "pasang"), ("Tanya jawab", "faq")])
 b += section("rumah", "Internet rumah", "Pilih berdasarkan jumlah perangkat yang dipakai bersamaan.", [
-  card("Paket keluarga kecil", "Untuk 2 sampai 4 perangkat: sekolah online, media sosial, dan video.", "Tanya harga dan kecepatan", go="Tanya paket", wa="globenet"),
-  card("Paket keluarga", "Untuk 4 sampai 8 perangkat, termasuk streaming di TV.", "Tanya harga dan kecepatan", tag="Paling diminati", go="Tanya paket", wa="globenet", big=True),
-  card("Paket kencang", "Untuk banyak perangkat, kerja dari rumah, dan game online.", "Tanya harga dan kecepatan", go="Tanya paket", wa="globenet"),
+  card("Paket keluarga kecil", "Untuk 2 sampai 4 perangkat: sekolah online, media sosial, dan video.", "Tanya harga dan kecepatan", go="Tanya paket", wa="globenet", img="il-net-kecil", alt=""),
+  card("Paket keluarga", "Untuk 4 sampai 8 perangkat, termasuk streaming di TV.", "Tanya harga dan kecepatan", tag="Paling diminati", go="Tanya paket", wa="globenet", big=True, img="il-net-keluarga", alt=""),
+  card("Paket kencang", "Untuk banyak perangkat, kerja dari rumah, dan game online.", "Tanya harga dan kecepatan", go="Tanya paket", wa="globenet", img="il-net-kencang", alt=""),
 ], ch="bungjin")
 b += section("usaha", "Internet untuk usaha", None, [
-  card("Warung dan UMKM", "Paket usaha kecil, bisa dipakai untuk WiFi pelanggan.", "Tanya harga", go="Tanya paket", wa="globenet"),
-  card("Kantor dan sekolah", "Kecepatan lebih tinggi dan prioritas penanganan gangguan.", "Minta penawaran", go="Minta penawaran", wa="globenet"),
+  card("Warung dan UMKM", "Paket usaha kecil, bisa dipakai untuk WiFi pelanggan.", "Tanya harga", go="Tanya paket", wa="globenet", img="il-warung", alt=""),
+  card("Kantor dan sekolah", "Kecepatan lebih tinggi dan prioritas penanganan gangguan.", "Minta penawaran", go="Minta penawaran", wa="globenet", img="il-kantor", alt=""),
 ], alt=True)
 b += steps("pasang", "Cara pasang", [("Kirim lokasi", "Kirim titik lokasi ke admin untuk cek jangkauan."), ("Pilih paket", "Admin bantu memilih sesuai kebutuhan."), ("Jadwal pasang", "Teknisi datang sesuai jadwal yang disepakati."), ("Internet aktif", "Pembayaran bulanan, tanpa ribet.")])
 b += faq("Tanya jawab", [("Berapa biaya pemasangan?", "Biaya pasang tergantung lokasi dan paket. Tanyakan ke admin saat cek jangkauan."), ("Kalau ada gangguan, hubungi siapa?", "Hubungi admin Globe.Net lewat WhatsApp. Teknisi kami ada di Sukabumi."), ("Apakah ada kontrak minimal?", "Tanyakan ketentuan kontrak ke admin sebelum pemasangan.")])
@@ -643,10 +657,10 @@ write("globe-net.html", b)
 b = head("Hydro Pilarmas", "Air minum galon Hydro Pilarmas, diantar ke rumah, kantor, sekolah, dan warung di Sukabumi.") + topbar("hydro.html")
 b += pagehero("Hydro Pilarmas", "Air minum galon, diantar sampai depan pintu", "Pesan lewat WhatsApp untuk rumah, kantor, sekolah, atau warung Anda.", f'<a class="btn brass" data-wa="hydro" data-msg="Halo Hydro Pilarmas, saya mau pesan galon. Alamat: " href="#kontak">{I["wa"]}Pesan galon</a>', mascot="logo-hydro.webp")
 b += section("layanan", "Layanan Hydro Pilarmas", None, [
-  card("Pesan antar", "Isi ulang galon, diantar ke rumah Anda.", "Tanya harga per galon", go="Pesan sekarang", wa="hydro"),
-  card("Langganan mingguan", "Jadwal antar tetap setiap minggu, tidak perlu pesan ulang. Bayar per bulan.", "Tanya harga langganan", tag="Paling praktis", go="Daftar langganan", wa="hydro", big=True),
-  card("Harga agen dan warung", "Harga khusus untuk warung dan agen yang menjual kembali.", "Tanya harga agen", go="Daftar jadi agen", wa="hydro"),
-  card("Kantor dan sekolah", "Antar rutin dengan tagihan bulanan untuk instansi.", "Minta penawaran", go="Minta penawaran", wa="hydro"),
+  card("Pesan antar", "Isi ulang galon, diantar ke rumah Anda.", "Tanya harga per galon", go="Pesan sekarang", wa="hydro", img="il-antar", alt=""),
+  card("Langganan mingguan", "Jadwal antar tetap setiap minggu, tidak perlu pesan ulang. Bayar per bulan.", "Tanya harga langganan", tag="Paling praktis", go="Daftar langganan", wa="hydro", big=True, img="galon-langganan", alt="Galon Hydro Pilarmas dan jadwal antar mingguan"),
+  card("Harga agen dan warung", "Harga khusus untuk warung dan agen yang menjual kembali.", "Tanya harga agen", go="Daftar jadi agen", wa="hydro", img="il-agen", alt=""),
+  card("Kantor dan sekolah", "Antar rutin dengan tagihan bulanan untuk instansi.", "Minta penawaran", go="Minta penawaran", wa="hydro", img="galon", alt="Galon air minum Hydro Pilarmas 19 liter"),
 ])
 b += promo("Kunjungan edukasi air bersih", "Sekolah bisa belajar dari mana air minum berasal sebagai bagian dari Edu Trip Pilarmas.", "Lihat Edu Trip", href="edu-wisata.html#sekolah")
 b += faq("Tanya jawab", [("Jam berapa pengantaran?", "Tanyakan jadwal antar ke admin. Pesanan pagi biasanya diantar di hari yang sama."), ("Wilayah mana saja yang dilayani?", "Kirim alamat Anda ke admin untuk memastikan wilayah antar."), ("Bisa bayar bulanan?", "Bisa, untuk pelanggan langganan, kantor, dan sekolah.")])
@@ -658,9 +672,9 @@ b = head("Global Hospitality Pilarmas", "Pelatihan perhotelan dan pendampingan p
 b += pagehero("Global Hospitality", "Siapkan karier di dunia perhotelan", "Pelatihan perhotelan dan pendampingan penempatan kerja, dari pendaftaran sampai berangkat.", f'<a class="btn brass" href="https://daftarsiswaghs.pilarmas.online/">Daftar online</a><a class="btn ghost" data-wa="gh" data-msg="Halo Global Hospitality, saya mau konsultasi program pelatihan." href="#kontak">{I["wa"]}Konsultasi gratis</a>', navy=True, mascot="logo-gh.webp")
 b += subnav([("Program", "program"), ("Alur", "alur"), ("Syarat", "syarat"), ("Tanya jawab", "faq")])
 b += section("program", "Program", "Detail program, durasi, dan biaya dijelaskan admin saat konsultasi.", [
-  card("Pelatihan perhotelan", "Persiapan kerja di hotel: pelayanan tamu, kebersihan kamar, dan layanan makanan dan minuman.", "Tanya durasi dan biaya", go="Tanya program", wa="gh"),
-  card("Bahasa untuk kerja", "Latihan bahasa yang dibutuhkan di tempat kerja tujuan.", "Tanya jadwal", go="Tanya program", wa="gh"),
-  card("Pendampingan penempatan kerja", "Pendampingan untuk lulusan yang memenuhi syarat, termasuk proses dokumen.", "Tanya negara dan mitra tujuan", tag="Untuk lulusan", go="Tanya penempatan", wa="gh", big=True),
+  card("Pelatihan perhotelan", "Persiapan kerja di hotel: pelayanan tamu, kebersihan kamar, dan layanan makanan dan minuman.", "Tanya durasi dan biaya", go="Tanya program", wa="gh", img="gh-kamar", alt="Siswa Global Hospitality berlatih merapikan tempat tidur"),
+  card("Bahasa untuk kerja", "Latihan bahasa yang dibutuhkan di tempat kerja tujuan.", "Tanya jadwal", go="Tanya program", wa="gh", img="gh-bahasa", alt="Siswa Global Hospitality mengikuti kelas"),
+  card("Pendampingan penempatan kerja", "Pendampingan untuk lulusan yang memenuhi syarat, termasuk proses dokumen.", "Tanya negara dan mitra tujuan", tag="Untuk lulusan", go="Tanya penempatan", wa="gh", big=True, img="gh-lulusan", alt="Foto angkatan siswa Global Hospitality berseragam"),
 ])
 b += promo("Daftar Global Hospitality secara online", "Isi formulir pendaftaran calon siswa, lalu admin menghubungi Anda untuk konsultasi dan jadwal seleksi.", "Buka formulir pendaftaran", href="https://daftarsiswaghs.pilarmas.online/")
 b += steps("alur", "Alur pendaftaran", [("Isi formulir online", "Daftar di daftarsiswaghs.pilarmas.online atau chat admin untuk konsultasi."), ("Seleksi", "Tes dan wawancara."), ("Pelatihan", "Ikuti program sampai lulus."), ("Penempatan", "Proses dokumen dan keberangkatan.")], alt=True)

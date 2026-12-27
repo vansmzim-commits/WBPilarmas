@@ -44,15 +44,17 @@ if (burger && drawer) {
 /* Pencari program (beranda) */
 const chips = $$(".chip[data-f]"), tiles = $$(".tile[data-for]"), count = $("#count");
 if (chips.length) {
-  let started = false;
+  let started = false, buka = false;
+  const semuaBtn = $("#semuaBtn"), AWAL = 6;
   const apply = (f) => {
     let n = 0;
     for (const c of chips) c.setAttribute("aria-pressed", c.dataset.f === f);
     for (const t of tiles) {
       const show = f === "semua" || t.dataset.for.split(" ").includes(f);
-      t.classList.toggle("hide", !show); t.classList.remove("pop");
+      t.classList.toggle("hide", !show); t.classList.toggle("lebih", !!semuaBtn && f === "semua" && !buka && n >= AWAL); t.classList.remove("pop");
       if (show) { void t.offsetWidth; t.classList.add("pop"); n++; }
     }
+    if (semuaBtn) semuaBtn.hidden = f !== "semua" || buka || n <= AWAL;
     if (count) count.textContent = n + " program cocok untuk Anda";
     const who = { semua: "bae", anak: "monpil", keluarga: "bae", sekolah: "kuya", komunitas: "bungjin", dewasa: "tanbo", rumah: "halaf", karier: "bungjin" };
     const NAME = { bae: "Bae", monpil: "Monpil & Ubbie", kuya: "Kuya", bungjin: "Bung Jin", tanbo: "Tanbo", halaf: "Halaf" };
@@ -76,6 +78,7 @@ if (chips.length) {
     try { localStorage.setItem("pilarmas-f", f); } catch (e) {}
   };
   for (const c of chips) c.addEventListener("click", () => apply(c.dataset.f));
+  if (semuaBtn) semuaBtn.addEventListener("click", () => { buka = true; apply("semua"); const t = tiles[AWAL]; if (t) t.focus({ preventScroll: true }); });
   let start = "semua";
   try { start = localStorage.getItem("pilarmas-f") || "semua"; } catch (e) {}
   if (!chips.some((c) => c.dataset.f === start)) start = "semua";
@@ -140,6 +143,15 @@ if (toggle) {
   for (const i of $$(".calc input")) i.addEventListener("input", calc);
   for (const b of $$("[data-pick]")) b.addEventListener("click", () => { const r = $("input[name=pk][value=" + b.dataset.pick + "]"); if (r) { r.checked = true; calc(); } });
   setDay(false); calcReady = true;
+}
+
+/* Karcis di beranda: status buka hari ini menurut jam Sukabumi (WIB). Jumat libur. */
+const bukaHari = $("#bukaHari"), bukaJam = $("#bukaJam");
+if (bukaHari && bukaJam) {
+  const w = new Date(Date.now() + 7 * 3600e3), hari = w.getUTCDay(), menit = w.getUTCHours() * 60 + w.getUTCMinutes();
+  if (hari === 5) bukaHari.textContent = "Hari ini libur, Sabtu buka";
+  else if (menit < 990) bukaHari.textContent = "Hari ini buka";
+  else bukaHari.textContent = hari === 4 ? "Buka lagi Sabtu" : "Buka lagi besok";
 }
 
 /* Kartu teman Pilarmas: ketuk untuk menyapa */
