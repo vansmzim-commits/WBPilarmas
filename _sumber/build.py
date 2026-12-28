@@ -14,6 +14,17 @@ BOOKING = "https://n8n.pilarmas.online/webhook/form/booking"
 DAFTAR_HDJ = "https://n8n.pilarmas.online/webhook/form/hdjunior"  # formulir pendaftaran Kelas BIMBA HD Junior (n8n → sistem HD Junior)
 BOOK_SEKOLAH, BOOK_KOMUNITAS, BOOK_ULTAH = BOOKING + "?jenis=sekolah", BOOKING + "?jenis=komunitas", BOOKING + "?jenis=ultah"
 
+# Website & formulir milik tiap divisi. Setiap formulir tetap mengirim ke sistem divisinya sendiri;
+# pilarmas.online hanya menautkan ke alamat-alamat ini.
+DAFTAR_LES = "https://daftarlesrenang.pilarmas.online/"
+DAFTAR_HDS = "https://daftarsiswahd.pilarmas.online/"
+DAFTAR_GHS = "https://daftarsiswaghs.pilarmas.online/"
+WEB_HYDRO, MITRA_HYDRO = "https://hydropilarmas.com/", "https://hydropilarmas.com/mitra/"
+WEB_HDS = "https://hdstar.pilarmas.online/LP/"
+WEB_HDJ = "https://hdjunior.online/FormDaftar/"
+WEB_GHS = "https://kerjakeluarnegeri.com/"
+EXT = 'target="_blank" rel="noopener"'
+
 # Game "Jelajah Kawasan Pilar Mas". Website hanya memasang iklan dan tautan; game tetap berjalan di alamat ini.
 GAME = "https://vansmzim-commits.github.io/jelajah-kawasan-pilar-mas/"
 
@@ -48,13 +59,13 @@ DIVS = [
    ("Arisan & keluarga", "edu-wisata.html#arisan"), ("Komunitas & perusahaan", "edu-wisata.html#komunitas"),
    ("Sekolah & edukasi", "edu-wisata.html#sekolah"), ("Program musiman", "edu-wisata.html#musiman")]),
  ("HD Star Course", "hd-star.html", "#B68A4A", "Les bahasa Inggris & Kelas BIMBA HD Junior.", [
-   ("Kelas sesuai usia", "hd-star.html#kelas"), ("HD Junior (BIMBA 4–6 th)", "hd-star.html#junior"), ("Program khusus", "hd-star.html#khusus"), ("Untuk sekolah", "hd-star.html#sekolah"), ("Cara daftar", "hd-star.html#daftar")]),
+   ("Kelas sesuai usia", "hd-star.html#kelas"), ("HD Junior (BIMBA 4–6 th)", "hd-star.html#junior"), ("Program khusus", "hd-star.html#khusus"), ("Untuk sekolah", "hd-star.html#sekolah"), ("Cara daftar", "hd-star.html#daftar"), ("Website HD Star ↗", WEB_HDS), ("Website HD Junior ↗", WEB_HDJ)]),
  ("Globe.Net", "globe-net.html", "#3B6FB6", "Internet rumah dan usaha di Sukabumi.", [
    ("Internet rumah", "globe-net.html#rumah"), ("Usaha & kantor", "globe-net.html#usaha"), ("Cara pasang", "globe-net.html#pasang")]),
  ("Hydro Pilarmas", "hydro.html", "#2FA58A", "Air minum galon, diantar ke tempat Anda.", [
-   ("Pesan antar", "hydro.html#layanan"), ("Langganan mingguan", "hydro.html#layanan"), ("Harga agen & warung", "hydro.html#layanan")]),
+   ("Pesan antar", "hydro.html#layanan"), ("Langganan mingguan", "hydro.html#layanan"), ("Harga agen & warung", "hydro.html#layanan"), ("Jadi mitra Hydro ↗", MITRA_HYDRO), ("Website Hydro ↗", WEB_HYDRO)]),
  ("Global Hospitality", "global-hospitality.html", "#7A5C9E", "Pelatihan perhotelan dan penempatan kerja.", [
-   ("Program pelatihan", "global-hospitality.html#program"), ("Alur pendaftaran", "global-hospitality.html#alur"), ("Syarat peserta", "global-hospitality.html#syarat")]),
+   ("Program pelatihan", "global-hospitality.html#program"), ("Alur pendaftaran", "global-hospitality.html#alur"), ("Syarat peserta", "global-hospitality.html#syarat"), ("Daftar online ↗", DAFTAR_GHS), ("Website GHS ↗", WEB_GHS)]),
 ]
 
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">'
@@ -115,8 +126,8 @@ PAGE_WA = {"hd-star.html": ("hdstar", "HD Star", "Halo admin HD Star, saya mau t
 def topbar(active):
     wk, wn, wm = PAGE_WA.get(active, ("kolam", "Pilarmas", "Halo admin Pilarmas, saya mau tanya."))
     wlabel = "Chat admin" if wk == "kolam" else f"Chat admin {wn}"
-    cols = "".join(f'''<div class="col" style="--i:{i}"><h3><a href="{href}"><span class="dot" style="background:{c}"></span>{E(n)}</a></h3><p>{E(d)}</p><ul>{"".join(f'<li><a href="{h}">{E(t)}</a></li>' for t, h in progs)}</ul></div>''' for i, (n, href, c, d, progs) in enumerate(DIVS))
-    drawer_items = "".join(f'''<details style="--i:{i+2}"><summary>{E(n)}{I["plus"]}</summary><ul><li><a href="{href}">Semua program {E(n.split(" ")[0] if n.startswith("Edu") else n)}</a></li>{"".join(f'<li><a href="{h}">{E(t)}</a></li>' for t, h in progs)}</ul></details>''' for i, (n, href, c, d, progs) in enumerate(DIVS))
+    cols = "".join(f'''<div class="col" style="--i:{i}"><h3><a href="{href}"><span class="dot" style="background:{c}"></span>{E(n)}</a></h3><p>{E(d)}</p><ul>{"".join(f'<li><a href="{h}"{" " + EXT if h.startswith("http") else ""}>{E(t)}</a></li>' for t, h in progs)}</ul></div>''' for i, (n, href, c, d, progs) in enumerate(DIVS))
+    drawer_items = "".join(f'''<details style="--i:{i+2}"><summary>{E(n)}{I["plus"]}</summary><ul><li><a href="{href}">Semua program {E(n.split(" ")[0] if n.startswith("Edu") else n)}</a></li>{"".join(f'<li><a href="{h}"{" " + EXT if h.startswith("http") else ""}>{E(t)}</a></li>' for t, h in progs)}</ul></details>''' for i, (n, href, c, d, progs) in enumerate(DIVS))
     def nl(label, href):
         cur = ' aria-current="page"' if active == href else ""
         return f'<a href="{href}"{cur}>{E(label)}</a>'
@@ -146,6 +157,10 @@ def topbar(active):
   <a class="btn brass" data-wa="{wk}" data-msg="{E(wm)}" href="#kontak">{I["wa"]}{E(wlabel if wk != "kolam" else "Chat admin Pilarmas")}</a>
 </div>'''
 
+WEB_DIV = [("Daftar les renang", DAFTAR_LES), ("Booking rombongan & ulang tahun", BOOKING), ("Website HD Star", WEB_HDS), ("Daftar HD Star", DAFTAR_HDS),
+           ("Website HD Junior", WEB_HDJ), ("Daftar HD Junior", DAFTAR_HDJ), ("Website Hydro", WEB_HYDRO), ("Daftar mitra Hydro", MITRA_HYDRO),
+           ("Website Global Hospitality", WEB_GHS), ("Daftar Global Hospitality", DAFTAR_GHS)]
+
 def foot():
     btns = [("kolam", "Kolam renang & tiket"), ("les", "Les renang"), ("acara", "Ulang tahun & acara"), ("hdstar", "HD Star Course"), ("hdjunior", "HD Junior (BIMBA)"), ("globenet", "Globe.Net"), ("hydro", "Hydro Pilarmas"), ("gh", "Global Hospitality")]
     return f'''<footer class="foot" id="kontak">
@@ -155,6 +170,7 @@ def foot():
     <div><h2>Tanya langsung ke admin</h2><p>Pilih kebutuhan Anda. Tombol membuka WhatsApp admin divisi yang tepat.</p></div>
     <div class="wa-grid">{"".join(f'<a data-wa="{k}" href="#kontak">{I["wa"]}{E(t)}</a>' for k, t in btns)}</div>
     <nav aria-label="Semua halaman"><a href="index.html">Beranda</a><a href="fasilitas.html">Fasilitas</a>{"".join(f'<a href="{h}">{E(n)}</a>' for n, h, *_ in DIVS)}<a href="ulang-tahun.html">Paket ulang tahun</a><a href="{GAME}" target="_blank" rel="noopener">Game Pilar Mas</a></nav>
+    <nav aria-label="Website dan formulir divisi"><b style="width:100%;color:#fff">Website &amp; formulir pendaftaran divisi</b>{"".join(f'<a href="{h}" {EXT}>{E(t)}</a>' for t, h in WEB_DIV)}</nav>
     <small>Kolam Renang Pilar Mas, Baros, Kota Sukabumi, Jawa Barat 43161. Senin–Kamis 08.00–16.30, Sabtu–Minggu 08.00–16.30, Jumat libur. <a href="https://www.google.com/maps/search/?api=1&query=Kolam+Renang+Pilar+Mas&query_place_id=ChIJv0X-8mlHaC4R28F2sM2gNaU" style="color:#FFE29A">Buka di Google Maps</a>. Harga paket di situs ini masih draf dan dapat berubah.</small>
   </div>
 </footer>
@@ -579,7 +595,7 @@ write("ulang-tahun.html", b)
 
 # ======================= HD STAR =======================
 b = head("HD Star Course Pilarmas", "Les bahasa Inggris HD Star Course untuk anak dan remaja, dan Kelas BIMBA HD Junior untuk anak usia 4–6 tahun di Sukabumi.") + topbar("hd-star.html")
-b += pagehero("HD Star Course", "Anak berani bicara bahasa Inggris", "Kelas kecil, belajar aktif, dan banyak praktik bicara. Ada kelas di luar ruangan supaya anak tidak bosan.", f'<a class="btn brass" href="https://daftarsiswahd.pilarmas.online/">Daftar online</a><a class="btn ghost" data-wa="hdstar" data-msg="Halo HD Star, saya mau tanya kelas untuk anak saya." href="#kontak">{I["wa"]}Tanya admin</a>', mascot="logo-hdstar.webp")
+b += pagehero("HD Star Course", "Anak berani bicara bahasa Inggris", "Kelas kecil, belajar aktif, dan banyak praktik bicara. Ada kelas di luar ruangan supaya anak tidak bosan.", f'<a class="btn brass" href="https://daftarsiswahd.pilarmas.online/">Daftar online</a><a class="btn ghost" data-wa="hdstar" data-msg="Halo HD Star, saya mau tanya kelas untuk anak saya." href="#kontak">{I["wa"]}Tanya admin</a><a class="btn ghost" href="{WEB_HDS}" {EXT}>Website HD Star</a>', mascot="logo-hdstar.webp")
 b += subnav([("Kelas", "kelas"), ("HD Junior", "junior"), ("Program khusus", "khusus"), ("Untuk sekolah", "sekolah"), ("Cara daftar", "daftar"), ("Galeri", "kegiatan"), ("Tanya jawab", "faq")])
 b += section("kelas", "Kelas sesuai usia", "Setiap murid baru ikut tes penempatan, lalu orang tua menerima laporan perkembangan berkala.", [
   card("Kids English", "Usia 5 sampai 8 tahun. Kosakata, lagu, cerita, dan games.", "Tanya biaya bulanan", tag="Anak", go="Tanya jadwal", wa="hdstar", img="il-kids", alt=""),
@@ -602,7 +618,7 @@ b += f'''<section class="band hdj" id="junior"><div class="wrap">
       <h2>Kelas BIMBA <em>HD Junior</em></h2>
       <p class="hdj-lead">Program belajar anak usia dini dengan metode <b>Student Centre</b>: anak aktif, kreatif, percaya diri, dan senang belajar. Kelasnya di Area Kolam Renang Pilar Mas, Sukabumi.</p>
       <div class="hdj-price"><span class="hdj-promo">Promo pendaftaran</span><s>Rp 400.000</s><strong>Rp 250.000<small>/bulan</small></strong><p>Biaya administrasi Rp 350.000 sekali di awal · paket minimal 6 bulan</p></div>
-      <div class="hdj-cta"><a class="btn hdj-btn" href="{DAFTAR_HDJ}">Daftar HD Junior</a><a class="btn hdj-btn-wa" {hdj_wa}>{I["wa"]}Tanya admin</a></div>
+      <div class="hdj-cta"><a class="btn hdj-btn" href="{DAFTAR_HDJ}">Daftar HD Junior</a><a class="btn hdj-btn-wa" {hdj_wa}>{I["wa"]}Tanya admin</a><a class="btn hdj-btn-wa" href="{WEB_HDJ}" {EXT}>Website HD Junior</a></div>
     </div>
     <figure class="hdj-photo"><img src="assets/foto-hdjunior-anak.webp" alt="Dua anak berseragam HD Junior tersenyum saat belajar" width="570" height="382" loading="lazy">
       <span class="hdj-float hdj-f1">🎒 Student Centre</span><span class="hdj-float hdj-f2">🕘 Pagi · Siang · Sore</span></figure>
@@ -655,13 +671,14 @@ write("globe-net.html", b)
 
 # ======================= HYDRO =======================
 b = head("Hydro Pilarmas", "Air minum galon Hydro Pilarmas, diantar ke rumah, kantor, sekolah, dan warung di Sukabumi.") + topbar("hydro.html")
-b += pagehero("Hydro Pilarmas", "Air minum galon, diantar sampai depan pintu", "Pesan lewat WhatsApp untuk rumah, kantor, sekolah, atau warung Anda.", f'<a class="btn brass" data-wa="hydro" data-msg="Halo Hydro Pilarmas, saya mau pesan galon. Alamat: " href="#kontak">{I["wa"]}Pesan galon</a>', mascot="logo-hydro.webp")
+b += pagehero("Hydro Pilarmas", "Air minum galon, diantar sampai depan pintu", "Pesan lewat WhatsApp untuk rumah, kantor, sekolah, atau warung Anda.", f'<a class="btn brass" data-wa="hydro" data-msg="Halo Hydro Pilarmas, saya mau pesan galon. Alamat: " href="#kontak">{I["wa"]}Pesan galon</a><a class="btn ghost" href="{WEB_HYDRO}" {EXT}>Website Hydro</a>', mascot="logo-hydro.webp")
 b += section("layanan", "Layanan Hydro Pilarmas", None, [
   card("Pesan antar", "Isi ulang galon, diantar ke rumah Anda.", "Tanya harga per galon", go="Pesan sekarang", wa="hydro", img="il-antar", alt=""),
   card("Langganan mingguan", "Jadwal antar tetap setiap minggu, tidak perlu pesan ulang. Bayar per bulan.", "Tanya harga langganan", tag="Paling praktis", go="Daftar langganan", wa="hydro", big=True, img="galon-langganan", alt="Galon Hydro Pilarmas dan jadwal antar mingguan"),
   card("Harga agen dan warung", "Harga khusus untuk warung dan agen yang menjual kembali.", "Tanya harga agen", go="Daftar jadi agen", wa="hydro", img="il-agen", alt=""),
   card("Kantor dan sekolah", "Antar rutin dengan tagihan bulanan untuk instansi.", "Minta penawaran", go="Minta penawaran", wa="hydro", img="galon", alt="Galon air minum Hydro Pilarmas 19 liter"),
 ])
+b += promo("Jadi mitra Hydro Pilarmas", "Untuk warung dan reseller galon. Paket mitra dan formulir pendaftarannya ada di website Hydro.", "Daftar jadi mitra", href=MITRA_HYDRO)
 b += promo("Kunjungan edukasi air bersih", "Sekolah bisa belajar dari mana air minum berasal sebagai bagian dari Edu Trip Pilarmas.", "Lihat Edu Trip", href="edu-wisata.html#sekolah")
 b += faq("Tanya jawab", [("Jam berapa pengantaran?", "Tanyakan jadwal antar ke admin. Pesanan pagi biasanya diantar di hari yang sama."), ("Wilayah mana saja yang dilayani?", "Kirim alamat Anda ke admin untuk memastikan wilayah antar."), ("Bisa bayar bulanan?", "Bisa, untuk pelanggan langganan, kantor, dan sekolah.")])
 b += foot()
@@ -669,7 +686,7 @@ write("hydro.html", b)
 
 # ======================= GLOBAL HOSPITALITY =======================
 b = head("Global Hospitality Pilarmas", "Pelatihan perhotelan dan pendampingan penempatan kerja Global Hospitality, Sukabumi.") + topbar("global-hospitality.html")
-b += pagehero("Global Hospitality", "Siapkan karier di dunia perhotelan", "Pelatihan perhotelan dan pendampingan penempatan kerja, dari pendaftaran sampai berangkat.", f'<a class="btn brass" href="https://daftarsiswaghs.pilarmas.online/">Daftar online</a><a class="btn ghost" data-wa="gh" data-msg="Halo Global Hospitality, saya mau konsultasi program pelatihan." href="#kontak">{I["wa"]}Konsultasi gratis</a>', navy=True, mascot="logo-gh.webp")
+b += pagehero("Global Hospitality", "Siapkan karier di dunia perhotelan", "Pelatihan perhotelan dan pendampingan penempatan kerja, dari pendaftaran sampai berangkat.", f'<a class="btn brass" href="https://daftarsiswaghs.pilarmas.online/">Daftar online</a><a class="btn ghost" data-wa="gh" data-msg="Halo Global Hospitality, saya mau konsultasi program pelatihan." href="#kontak">{I["wa"]}Konsultasi gratis</a><a class="btn ghost" href="{WEB_GHS}" {EXT}>Website GHS</a>', navy=True, mascot="logo-gh.webp")
 b += subnav([("Program", "program"), ("Alur", "alur"), ("Syarat", "syarat"), ("Tanya jawab", "faq")])
 b += section("program", "Program", "Detail program, durasi, dan biaya dijelaskan admin saat konsultasi.", [
   card("Pelatihan perhotelan", "Persiapan kerja di hotel: pelayanan tamu, kebersihan kamar, dan layanan makanan dan minuman.", "Tanya durasi dan biaya", go="Tanya program", wa="gh", img="gh-kamar", alt="Siswa Global Hospitality berlatih merapikan tempat tidur"),
